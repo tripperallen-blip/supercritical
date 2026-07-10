@@ -1,0 +1,46 @@
+---
+import Section from '../../components/Section.astro';
+
+const statements = [
+  {
+    text: 'Every operating reactor requires a continuous supply of fuel throughout its operating life.',
+    conclusion: false,
+  },
+  {
+    text: 'As global nuclear capacity expands, demand for fuel-cycle infrastructure expands alongside it.',
+    conclusion: false,
+  },
+  {
+    text: 'Fuel production is becoming a strategic industry.',
+    conclusion: true,
+  },
+];
+---
+
+<Section id="market-fuel-constraint" fullHeight={false} class="market-constraint-bg">
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
+    <div class="mx-auto max-w-5xl">
+      <p class="section-label mb-4">The Fuel Constraint</p>
+      <h2 class="headline-display mb-16 max-w-3xl text-3xl text-white md:mb-24 md:text-5xl lg:text-6xl">
+        Nuclear Doesn't Scale Without Fuel
+      </h2>
+
+      <div class="space-y-10 md:space-y-14 lg:space-y-16">
+        {
+          statements.map((statement) => (
+            <p
+              class:list={[
+                'headline-display max-w-4xl leading-snug text-white/70',
+                statement.conclusion
+                  ? 'text-2xl text-white md:text-3xl lg:text-4xl'
+                  : 'text-lg md:text-xl lg:text-2xl',
+              ]}
+            >
+              {statement.text}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Section>

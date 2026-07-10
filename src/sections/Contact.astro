@@ -1,0 +1,51 @@
+---
+import Section from '../components/Section.astro';
+---
+
+<Section id="contact" class="flex items-center bg-navy" fullHeight={false}>
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-abyss via-navy to-navy-mid"
+    >
+    </div>
+    <div
+      class="absolute bottom-0 left-1/2 h-[50vh] w-[80vw] -translate-x-1/2 bg-[radial-gradient(ellipse_at_bottom,rgba(45,212,191,0.08),transparent_70%)]"
+    >
+    </div>
+  </div>
+
+  <div class="relative z-10 w-full px-6 py-32 md:px-10 md:py-40">
+    <div class="mx-auto max-w-6xl text-center">
+      <p
+        class="mb-4 text-xs font-medium tracking-[0.35em] text-teal uppercase"
+      >
+        Contact
+      </p>
+      <h2
+        class="font-display text-3xl leading-tight font-light tracking-tight text-foam md:text-5xl"
+      >
+        Dive deeper
+      </h2>
+      <p class="mx-auto mt-6 max-w-md text-sm text-mist">
+        Partner with us to unlock the ocean's critical resources.
+      </p>
+      <a
+        href="mailto:hello@supercritical.com"
+        class="mt-10 inline-block rounded-full border border-teal/40 px-8 py-3 text-xs font-medium tracking-[0.2em] text-teal uppercase transition-all hover:border-teal hover:bg-teal/10 glow-teal"
+      >
+        Get in touch
+      </a>
+    </div>
+
+    <footer
+      class="mx-auto mt-24 flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-ocean-light/10 pt-8 md:flex-row"
+    >
+      <span class="font-display text-xs tracking-[0.2em] text-mist/60 uppercase"
+        >SuperCritical</span
+      >
+      <p class="text-[10px] tracking-widest text-mist/40 uppercase">
+        &copy; {new Date().getFullYear()} SuperCritical. All rights reserved.
+      </p>
+    </footer>
+  </div>
+</Section>

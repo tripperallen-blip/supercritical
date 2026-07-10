@@ -1,0 +1,36 @@
+---
+import Section from '../../components/Section.astro';
+---
+
+<Section id="market-nuclear" fullHeight={false} class="bg-navy-mid">
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 md:grid-cols-2 md:gap-20">
+      <div>
+        <p class="section-label mb-4">The Return of Nuclear</p>
+        <h2 class="headline-display mb-6 text-3xl text-white md:text-4xl lg:text-5xl">
+          Nuclear Is Returning to the Center of Energy Policy
+        </h2>
+        <p class="max-w-lg text-sm leading-relaxed text-white/80 md:text-base">
+          Countries around the world are extending reactor lifetimes, restarting facilities, and
+          planning new nuclear generation. Reliable baseload electricity is increasingly viewed as
+          strategically important.
+        </p>
+      </div>
+
+      <div class="relative aspect-[4/3] overflow-hidden rounded-sm border border-white/10 bg-navy">
+        <div
+          class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(126,184,212,0.1),transparent_65%)]"
+        >
+        </div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="h-px w-3/4 bg-gradient-to-r from-transparent via-accent/30 to-transparent">
+          </div>
+          <div
+            class="absolute h-3/4 w-px bg-gradient-to-b from-transparent via-accent/20 to-transparent"
+          >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import CompanyHero from '../sections/company/CompanyHero.astro';
+import CompanyMission from '../sections/company/CompanyMission.astro';
+import CompanyLeadership from '../sections/company/CompanyLeadership.astro';
+import CompanyTechnologyOrigins from '../sections/company/CompanyTechnologyOrigins.astro';
+import CompanyGovernance from '../sections/company/CompanyGovernance.astro';
+import CompanyPositioning from '../sections/company/CompanyPositioning.astro';
+---
+
+<Layout
+  title="Company — SuperCritical"
+  description="Building the fuel layer of the Intelligence Economy."
+>
+  <Header />
+  <main>
+    <CompanyHero />
+    <CompanyMission />
+    <CompanyLeadership />
+    <CompanyTechnologyOrigins />
+    <CompanyGovernance />
+    <CompanyPositioning />
+  </main>
+</Layout>

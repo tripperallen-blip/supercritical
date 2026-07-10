@@ -1,0 +1,80 @@
+---
+import Section from '../components/Section.astro';
+
+const stats = [
+  { value: '4B', label: 'Tons of uranium in seawater' },
+  { value: '∞', label: 'Renewable extraction cycle' },
+  { value: '0', label: 'Land disruption' },
+];
+---
+
+<Section id="technology" class="flex items-center bg-abyss">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_50%,rgba(30,58,95,0.6),transparent)]"
+    >
+    </div>
+    <div
+      class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal/20 to-transparent"
+    >
+    </div>
+    <!-- Horizontal depth bands -->
+    <div class="absolute inset-0 opacity-20">
+      <div class="absolute top-[20%] h-px w-full bg-ocean-light/30"></div>
+      <div class="absolute top-[40%] h-px w-full bg-ocean-light/20"></div>
+      <div class="absolute top-[60%] h-px w-full bg-ocean-light/15"></div>
+      <div class="absolute top-[80%] h-px w-full bg-ocean-light/10"></div>
+    </div>
+  </div>
+
+  <div class="relative z-10 w-full px-6 py-24 md:px-10">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-16 text-center md:mb-24">
+        <p
+          class="mb-4 text-xs font-medium tracking-[0.35em] text-teal uppercase"
+        >
+          Technology
+        </p>
+        <h2
+          class="font-display text-3xl leading-tight font-light tracking-tight text-foam md:text-5xl"
+        >
+          Selective extraction<br />at ocean scale
+        </h2>
+      </div>
+
+      <!-- Full-bleed visual panel -->
+      <div
+        class="relative mb-16 aspect-[21/9] overflow-hidden rounded-sm bg-navy md:mb-24"
+      >
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-abyss via-ocean/40 to-abyss"
+        >
+        </div>
+        <div
+          class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(45,212,191,0.15),transparent_60%)]"
+        >
+        </div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <p class="text-xs tracking-[0.3em] text-mist/40 uppercase">
+            Process visualization
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-12 md:grid-cols-3">
+        {
+          stats.map((stat) => (
+            <div class="text-center">
+              <p class="font-display text-4xl font-light text-teal md:text-5xl">
+                {stat.value}
+              </p>
+              <p class="mt-2 text-xs tracking-widest text-mist uppercase">
+                {stat.label}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,29 @@
+---
+import Section from '../../components/Section.astro';
+
+const statements = [
+  'SuperCritical maintains governance structures designed to support disciplined capital allocation, operational accountability, and long-term infrastructure development.',
+  'The Company is focused on building durable infrastructure capable of supporting future growth and public-market participation.',
+];
+---
+
+<Section id="company-governance" fullHeight={false} class="bg-navy-mid">
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
+    <div class="mx-auto max-w-5xl">
+      <p class="section-label mb-4">Governance</p>
+      <h2 class="headline-display mb-16 text-3xl text-white md:mb-24 md:text-5xl">
+        Built for Long-Term Execution
+      </h2>
+
+      <div class="space-y-10 md:space-y-14 lg:space-y-16">
+        {
+          statements.map((statement) => (
+            <p class="max-w-4xl text-base leading-relaxed text-white/85 md:text-lg lg:text-xl">
+              {statement}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Section>

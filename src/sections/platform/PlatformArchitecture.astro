@@ -1,0 +1,57 @@
+---
+import Section from '../../components/Section.astro';
+
+const systems = [
+  {
+    number: '01',
+    title: 'Adsorbent Manufacturing',
+    description:
+      'Industrial production of advanced materials designed to capture dissolved uranium from seawater.',
+  },
+  {
+    number: '02',
+    title: 'Offshore Deployment Infrastructure',
+    description:
+      'Scalable deployment systems designed to operate in marine environments.',
+  },
+  {
+    number: '03',
+    title: 'Recovery and Processing',
+    description:
+      'Processing systems that recover uranium and produce yellowcake for integration into existing fuel supply chains.',
+  },
+  {
+    number: '04',
+    title: 'Continuous Operations',
+    description:
+      'A repeatable operating model designed to support long-term production.',
+  },
+];
+---
+
+<Section id="platform-architecture" fullHeight={false} class="bg-navy-mid">
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
+    <div class="mx-auto max-w-6xl">
+      <p class="section-label mb-4">System Architecture</p>
+      <h2 class="headline-display mb-16 max-w-3xl text-3xl text-white md:mb-20 md:text-5xl">
+        Four Integrated Infrastructure Systems
+      </h2>
+
+      <div class="grid gap-6 md:grid-cols-2 md:gap-8">
+        {
+          systems.map((system) => (
+            <article class="platform-card p-8 md:p-10">
+              <p class="mb-4 text-sm tracking-[0.2em] text-accent">{system.number}</p>
+              <h3 class="headline-display mb-4 text-xl text-white md:text-2xl">
+                {system.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-white/70 md:text-base">
+                {system.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Section>

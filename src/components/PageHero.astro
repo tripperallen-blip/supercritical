@@ -1,0 +1,18 @@
+---
+import InternalHero from './InternalHero.astro';
+
+interface Props {
+  title: string;
+  align?: 'left' | 'right';
+}
+
+const { title, align = 'left' } = Astro.props;
+---
+
+<InternalHero
+  id={`${title.toLowerCase()}-hero`}
+  label={title}
+  headline={title}
+  align={align}
+  showLabel={false}
+/>

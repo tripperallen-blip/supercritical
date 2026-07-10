@@ -1,0 +1,75 @@
+---
+import Section from './Section.astro';
+import { HERO_IMAGE } from '../constants/hero';
+
+interface Props {
+  id: string;
+  label: string;
+  headline: string;
+  align?: 'left' | 'right';
+  image?: string;
+  showLabel?: boolean;
+}
+
+const {
+  id,
+  label,
+  headline,
+  align = 'left',
+  image = HERO_IMAGE,
+  showLabel = true,
+} = Astro.props;
+
+const hasSubline = Astro.slots.has('default');
+---
+
+<Section id={id} fullHeight={false} class="hero-section flex min-h-screen items-center">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div
+      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+      style={`background-image: url('${image}')`}
+    >
+    </div>
+    <div class="platform-hero-overlay absolute inset-0"></div>
+    <div class="hero-light-bloom"></div>
+  </div>
+
+  <div class="relative z-10 w-full translate-y-[40px] px-6 md:px-10 lg:px-16">
+    <div
+      class:list={[
+        'w-full md:w-3/5',
+        align === 'right' && 'md:ml-auto',
+      ]}
+    >
+      <div class="hero-content-group">
+        <p class="hero-coord-label">44°22&prime;N 124°18&prime;W</p>
+        <div class="hero-callout">
+          {
+            showLabel && (
+              <p class="section-label hero-fade-up mb-6" style="animation-delay: 0.15s">
+                {label}
+              </p>
+            )
+          }
+
+          <div class="hero-headline-frame">
+            <h1
+              class="headline-display internal-hero-headline hero-fade-up text-white"
+              style={`animation-delay: ${showLabel ? '0.3s' : '0.15s'}`}
+            >
+              {headline}
+            </h1>
+          </div>
+
+          {
+            hasSubline && (
+              <div class="hero-subline-frame mt-6">
+                <slot />
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>

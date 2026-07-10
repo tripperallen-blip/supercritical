@@ -1,0 +1,50 @@
+---
+import Section from '../../components/Section.astro';
+---
+
+<Section id="platform-operations" fullHeight={false} class="bg-abyss">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div
+      class="absolute inset-0 bg-gradient-to-br from-abyss via-navy to-navy-mid"
+    >
+    </div>
+    <div
+      class="absolute top-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-ocean-light/20 to-transparent"
+    >
+    </div>
+  </div>
+
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 md:grid-cols-2 md:gap-20">
+      <div>
+        <p class="section-label mb-4">Continuous Operations</p>
+        <h2 class="headline-display mb-6 text-3xl text-white md:text-4xl lg:text-5xl">
+          Continuous Operations
+        </h2>
+        <p class="max-w-md text-sm leading-relaxed text-white/75 md:text-base">
+          Reusable production systems enable continuous operation and long-term infrastructure
+          utilization.
+        </p>
+      </div>
+
+      <div class="relative aspect-[4/3] overflow-hidden rounded-sm border border-white/10 bg-navy">
+        <div
+          class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(126,184,212,0.12),transparent_65%)]"
+        >
+        </div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="relative h-40 w-40 rounded-full border border-accent/25">
+            <div
+              class="absolute inset-4 rounded-full border border-accent/15"
+            >
+            </div>
+            <div
+              class="absolute inset-8 rounded-full border border-accent/10 bg-accent/5"
+            >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>

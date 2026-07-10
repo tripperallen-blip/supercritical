@@ -1,0 +1,31 @@
+---
+import Section from '../../components/Section.astro';
+
+const statements = [
+  'Traditional uranium production begins with discovering a deposit.',
+  'SuperCritical begins with building infrastructure.',
+  'Production growth is driven by engineering, manufacturing, and operations. Not resource discovery.',
+];
+---
+
+<Section id="platform-overview" fullHeight={false} class="bg-navy">
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
+    <div class="mx-auto max-w-5xl">
+      <h2
+        class="headline-display mb-16 max-w-3xl text-3xl leading-tight text-white md:mb-24 md:text-5xl lg:text-6xl"
+      >
+        Infrastructure Designed for Continuous Production
+      </h2>
+
+      <div class="space-y-8 md:space-y-10 lg:space-y-12">
+        {
+          statements.map((statement) => (
+            <p class="overview-statement headline-display max-w-3xl text-lg leading-relaxed md:text-xl lg:text-2xl">
+              {statement}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Section>

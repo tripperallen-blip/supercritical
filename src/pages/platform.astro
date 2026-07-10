@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import PlatformHero from '../sections/platform/PlatformHero.astro';
+import PlatformOverview from '../sections/platform/PlatformOverview.astro';
+import PlatformArchitecture from '../sections/platform/PlatformArchitecture.astro';
+import PlatformProductionCycle from '../sections/platform/PlatformProductionCycle.astro';
+import PlatformContinuousOps from '../sections/platform/PlatformContinuousOps.astro';
+import PlatformEconomics from '../sections/platform/PlatformEconomics.astro';
+import PlatformScalability from '../sections/platform/PlatformScalability.astro';
+---
+
+<Layout
+  title="Platform — SuperCritical"
+  description="Infrastructure-driven nuclear fuel production — built to scale through engineering, not resource discovery."
+>
+  <Header />
+  <main>
+    <PlatformHero />
+    <PlatformOverview />
+    <PlatformArchitecture />
+    <PlatformProductionCycle />
+    <PlatformContinuousOps />
+    <PlatformEconomics />
+    <PlatformScalability />
+  </main>
+</Layout>

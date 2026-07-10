@@ -1,0 +1,43 @@
+---
+const navItems = [
+  { label: 'Platform', href: '/platform' },
+  { label: 'Market', href: '/market' },
+  { label: 'Investors', href: '/investors' },
+  { label: 'Company', href: '/company' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const logoSrc = '/SuperCritical%20-%20Reverse.png';
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[60px] py-5 md:py-6"
+>
+  <div
+    class="pointer-events-none absolute right-0 bottom-0 h-px w-[40%] bg-white/15"
+    aria-hidden="true"
+  >
+  </div>
+  <a href="/" class="shrink-0 transition-opacity hover:opacity-80">
+    <img
+      src={logoSrc}
+      alt="SuperCritical"
+      class="h-8 w-auto md:h-9"
+      width="208"
+      height="36"
+    />
+  </a>
+
+  <nav class="flex items-center gap-6 md:gap-10" aria-label="Primary">
+    {
+      navItems.map((item) => (
+        <a
+          href={item.href}
+          class="text-xs font-normal tracking-wide text-white transition-opacity hover:opacity-70 md:text-sm"
+        >
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>

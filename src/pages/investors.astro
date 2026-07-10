@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import InvestorsHero from '../sections/investors/InvestorsHero.astro';
+import InvestorsThesis from '../sections/investors/InvestorsThesis.astro';
+import InvestorsBusinessModel from '../sections/investors/InvestorsBusinessModel.astro';
+import InvestorsRoadmap from '../sections/investors/InvestorsRoadmap.astro';
+import InvestorsWhyNow from '../sections/investors/InvestorsWhyNow.astro';
+---
+
+<Layout
+  title="Investors — SuperCritical"
+  description="Infrastructure positioned for the next nuclear growth cycle."
+>
+  <Header />
+  <main>
+    <InvestorsHero />
+    <InvestorsThesis />
+    <InvestorsBusinessModel />
+    <InvestorsRoadmap />
+    <InvestorsWhyNow />
+  </main>
+</Layout>

@@ -1,0 +1,75 @@
+---
+import Section from '../../components/Section.astro';
+
+const steps = ['Manufacture', 'Deploy', 'Recover', 'Process', 'Redeploy'];
+---
+
+<Section id="platform-cycle" fullHeight={false} class="bg-navy">
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
+    <div class="mx-auto max-w-6xl">
+      <p class="section-label mb-4">Production Cycle</p>
+      <h2 class="headline-display mb-16 max-w-3xl text-3xl text-white md:mb-20 md:text-5xl">
+        From Seawater to Nuclear Fuel
+      </h2>
+
+      <div class="cycle-flow mb-12 flex flex-wrap items-center justify-center gap-x-4 gap-y-6 md:gap-x-6">
+        {
+          steps.map((step, index) => (
+            <>
+              <span class="cycle-step headline-display text-lg tracking-wide text-white uppercase md:text-2xl lg:text-3xl" data-cycle-step>
+                {step}
+              </span>
+              {index < steps.length - 1 && (
+                <span class="cycle-arrow text-xl md:text-2xl" data-cycle-arrow aria-hidden="true">
+                  →
+                </span>
+              )}
+            </>
+          ))
+        }
+      </div>
+
+      <p class="mx-auto max-w-2xl text-center text-sm leading-relaxed text-white md:text-base">
+        Unlike one-time extraction operations, SuperCritical's platform is designed around
+        repeatable production cycles.
+      </p>
+    </div>
+  </div>
+</Section>
+
+<script>
+  function initCycleFlow() {
+    const flow = document.querySelector('.cycle-flow');
+    if (!flow) return;
+
+    const steps = flow.querySelectorAll('[data-cycle-step]');
+    const arrows = flow.querySelectorAll('[data-cycle-arrow]');
+
+    const reveal = () => {
+      steps.forEach((step, index) => {
+        window.setTimeout(() => {
+          step.classList.add('is-visible');
+          const arrow = arrows[index];
+          if (arrow) arrow.classList.add('is-visible');
+        }, index * 220);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            reveal();
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(flow);
+  }
+
+  initCycleFlow();
+  document.addEventListener('astro:page-load', initCycleFlow);
+</script>

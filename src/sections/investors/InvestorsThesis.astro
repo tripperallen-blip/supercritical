@@ -1,0 +1,69 @@
+---
+import Section from '../../components/Section.astro';
+
+const items = [
+  'Artificial Intelligence',
+  'Electricity Demand Growth',
+  'Nuclear Expansion',
+  'Energy Security',
+  'Fuel Supply Infrastructure',
+];
+---
+
+<Section id="investors-thesis" fullHeight={false} class="bg-navy">
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
+    <div class="mx-auto max-w-5xl">
+      <p class="section-label mb-4">Investment Thesis</p>
+      <h2 class="headline-display mb-16 max-w-3xl text-3xl text-white md:mb-24 md:text-5xl">
+        The Company sits at the intersection of:
+      </h2>
+
+      <div class="thesis-list space-y-8 md:space-y-10 lg:space-y-12">
+        {
+          items.map((item) => (
+            <p
+              class="thesis-item headline-display text-2xl text-white md:text-3xl lg:text-4xl"
+              data-thesis-item
+            >
+              {item}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  function initThesisList() {
+    const list = document.querySelector('.thesis-list');
+    if (!list) return;
+
+    const items = list.querySelectorAll('[data-thesis-item]');
+
+    const reveal = () => {
+      items.forEach((item, index) => {
+        window.setTimeout(() => {
+          item.classList.add('is-visible');
+        }, index * 200);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            reveal();
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(list);
+  }
+
+  initThesisList();
+  document.addEventListener('astro:page-load', initThesisList);
+</script>

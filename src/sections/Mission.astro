@@ -1,0 +1,64 @@
+---
+import Section from '../components/Section.astro';
+---
+
+<Section id="mission" class="flex items-center bg-navy-mid">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div
+      class="absolute inset-0 bg-gradient-to-br from-navy via-navy-mid to-ocean/30"
+    >
+    </div>
+    <div
+      class="absolute right-0 bottom-0 h-[70vh] w-[70vw] bg-[radial-gradient(ellipse_at_bottom_right,rgba(42,80,128,0.4),transparent_70%)]"
+    >
+    </div>
+    <div
+      class="absolute top-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-ocean-light/20 to-transparent"
+    >
+    </div>
+  </div>
+
+  <div class="relative z-10 w-full px-6 py-24 md:px-10">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 md:grid-cols-2">
+      <!-- Image placeholder -->
+      <div
+        class="relative aspect-[4/5] overflow-hidden rounded-sm bg-navy-light"
+      >
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-abyss/80 via-ocean/20 to-ocean-light/10"
+        >
+        </div>
+        <div
+          class="absolute inset-0 flex items-center justify-center"
+        >
+          <div
+            class="h-32 w-32 rounded-full border border-teal/20 bg-teal/5 glow-teal"
+          >
+          </div>
+        </div>
+        <p
+          class="absolute bottom-4 left-4 text-[10px] tracking-[0.25em] text-mist/50 uppercase"
+        >
+          Imagery placeholder
+        </p>
+      </div>
+
+      <div>
+        <p
+          class="mb-4 text-xs font-medium tracking-[0.35em] text-teal uppercase"
+        >
+          Mission
+        </p>
+        <h2
+          class="font-display text-3xl leading-tight font-light tracking-tight text-foam md:text-5xl"
+        >
+          The ocean holds<br />what we need
+        </h2>
+        <p class="mt-6 max-w-sm text-sm leading-relaxed text-mist">
+          Seawater contains vast reserves of uranium and strategic metals. We
+          extract them sustainably — without mining, without land disruption.
+        </p>
+      </div>
+    </div>
+  </div>
+</Section>
