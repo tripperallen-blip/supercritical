@@ -1,8 +1,11 @@
 ---
 import Section from '../../components/Section.astro';
+import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 ---
 
 <Section id="market-resource-base" fullHeight={false} class="bg-navy">
+  <CoordinatesBackground side="left" vertical="bottom" />
+
   <div class="relative z-10 w-full px-6 py-32 md:px-[60px] md:py-40 lg:py-48">
     <div class="mx-auto max-w-5xl text-center">
       <p class="section-label mb-16 md:mb-20">The Resource Base</p>
@@ -11,7 +14,9 @@ import Section from '../../components/Section.astro';
       </h2>
 
       <div class="mb-12 md:mb-16">
-        <p class="display-stat-value">4.5 Billion Metric Tons</p>
+        <p class="display-stat-value">
+          <span class="stat-counter" data-stat-counter data-target="4.5">0</span> Billion Metric Tons
+        </p>
         <p class="mt-4 text-lg text-accent md:text-xl">
           of dissolved uranium in the world's oceans
         </p>
@@ -24,3 +29,10 @@ import Section from '../../components/Section.astro';
     </div>
   </div>
 </Section>
+
+<script>
+  import { initStatCounters } from '../../scripts/stat-counter';
+
+  initStatCounters();
+  document.addEventListener('astro:page-load', initStatCounters);
+</script>

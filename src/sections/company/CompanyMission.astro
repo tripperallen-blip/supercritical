@@ -1,14 +1,17 @@
 ---
 import Section from '../../components/Section.astro';
+import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 ---
 
-<Section id="company-mission" fullHeight={false} class="bg-navy">
-  <div class="relative z-10 w-full px-6 py-32 md:px-[60px] md:py-40 lg:py-48">
-    <div class="mx-auto max-w-5xl text-center">
-      <p class="section-label mb-16 md:mb-20">Mission</p>
-      <h2 class="headline-display mb-20 text-3xl text-white md:mb-28 md:text-5xl lg:mb-32">
-        Our Mission
-      </h2>
+<Section id="company-mission" fullHeight={false} class="section-scroll-under !overflow-visible bg-navy">
+  <CoordinatesBackground side="left" vertical="bottom" />
+
+  <div class="relative z-10 flex min-h-svh w-full items-center px-6 py-24 md:px-[60px] md:py-32">
+    <div class="mx-auto max-w-5xl -translate-y-[90px] text-center">
+      <p class="section-label mb-12 md:mb-14">Mission</p>
+      <h2 class="headline-display text-3xl text-white md:text-5xl">Our Mission</h2>
+
+      <div class="mission-rule mx-auto" data-mission-rule aria-hidden="true"></div>
 
       <p
         class="headline-display mx-auto max-w-4xl text-2xl leading-snug text-white md:text-3xl lg:text-4xl lg:leading-tight"
@@ -19,3 +22,28 @@ import Section from '../../components/Section.astro';
     </div>
   </div>
 </Section>
+
+<script>
+  function initMissionRule() {
+    const rule = document.querySelector('[data-mission-rule]');
+    if (!rule || rule.dataset.missionRuleReady === 'true') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          rule.dataset.missionRuleReady = 'true';
+          observer.disconnect();
+          rule.classList.add('is-visible');
+        });
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(rule);
+  }
+
+  initMissionRule();
+  document.addEventListener('astro:page-load', initMissionRule);
+</script>

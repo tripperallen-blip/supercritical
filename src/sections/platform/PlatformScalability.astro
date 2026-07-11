@@ -1,5 +1,6 @@
 ---
 import Section from '../../components/Section.astro';
+import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 
 const statements = [
   'Production capacity is determined by infrastructure deployment rather than resource discovery.',
@@ -9,18 +10,22 @@ const statements = [
 ---
 
 <Section id="platform-scalability" fullHeight={false} class="bg-navy">
+  <CoordinatesBackground side="left" vertical="middle" />
+
   <div class="relative z-10 w-full px-6 py-32 md:px-[60px] md:py-40 lg:py-48">
     <div class="mx-auto max-w-5xl text-center">
       <p class="section-label mb-16 md:mb-20">Scalability</p>
 
       <div class="mb-16 md:mb-24">
-        <p class="display-stat-value">4.5B metric tons</p>
+        <p class="display-stat-value">
+          <span class="stat-counter" data-stat-counter data-target="4.5">0</span>B metric tons
+        </p>
         <p class="mt-4 text-lg text-accent md:text-xl">
           of dissolved uranium in the world's oceans
         </p>
       </div>
 
-      <div class="mx-auto max-w-3xl space-y-10 md:space-y-12">
+      <div class="mx-auto max-w-3xl space-y-8 md:space-y-[2.4rem]">
         {
           statements.map((statement) => (
             <p class="text-base leading-relaxed text-white/85 md:text-lg">
@@ -32,3 +37,10 @@ const statements = [
     </div>
   </div>
 </Section>
+
+<script>
+  import { initStatCounters } from '../../scripts/stat-counter';
+
+  initStatCounters();
+  document.addEventListener('astro:page-load', initStatCounters);
+</script>

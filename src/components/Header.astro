@@ -8,6 +8,12 @@ const navItems = [
 ];
 
 const logoSrc = '/SuperCritical%20-%20Reverse.png';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string) {
+  return currentPath === href;
+}
 ---
 
 <header
@@ -33,7 +39,13 @@ const logoSrc = '/SuperCritical%20-%20Reverse.png';
       navItems.map((item) => (
         <a
           href={item.href}
-          class="text-xs font-normal tracking-wide text-white transition-opacity hover:opacity-70 md:text-sm"
+          class:list={[
+            'text-xs font-normal tracking-wide transition-colors md:text-sm',
+            isActive(item.href)
+              ? 'text-accent'
+              : 'text-white hover:text-accent/80',
+          ]}
+          aria-current={isActive(item.href) ? 'page' : undefined}
         >
           {item.label}
         </a>

@@ -1,0 +1,51 @@
+---
+interface Props {
+  side?: 'left' | 'right';
+  vertical?: 'top' | 'middle' | 'bottom';
+  primaryCoord?: string;
+  secondaryCoord?: string;
+}
+
+const {
+  side = 'right',
+  vertical = 'top',
+  primaryCoord = '47°36&prime;N 122°20&prime;W',
+  secondaryCoord = '44°22&prime;N 124°18&prime;W',
+} = Astro.props;
+
+const isRight = side === 'right';
+
+const layout = {
+  top: {
+    measure: 'top-[38%]',
+    primary: { right: 'top-[35%] right-[18%]', left: 'top-[35%] left-[18%]' },
+    secondary: { right: 'top-[62%] right-[10%] md:right-[14%]', left: 'top-[62%] left-[10%] md:left-[14%]' },
+  },
+  middle: {
+    measure: 'top-1/2 -translate-y-1/2',
+    primary: { right: 'top-[47%] right-[18%]', left: 'top-[47%] left-[18%]' },
+    secondary: { right: 'top-[56%] right-[10%] md:right-[14%]', left: 'top-[56%] left-[10%] md:left-[14%]' },
+  },
+  bottom: {
+    measure: 'bottom-[30%] md:bottom-[32%]',
+    primary: { right: 'bottom-[33%] right-[18%]', left: 'bottom-[33%] left-[18%]' },
+    secondary: { right: 'bottom-[16%] right-[10%] md:right-[14%]', left: 'bottom-[16%] left-[10%] md:left-[14%]' },
+  },
+}[vertical];
+
+const measureLineClass = [
+  'coord-measure-line',
+  isRight ? 'coord-measure-line--from-right' : 'coord-measure-line--from-left',
+  layout.measure,
+  'w-1/6',
+].join(' ');
+
+const primaryCoordClass = isRight ? layout.primary.right : layout.primary.left;
+const secondaryCoordClass = isRight ? layout.secondary.right : layout.secondary.left;
+---
+
+<div class="coordinates-background pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  <div class={measureLineClass}></div>
+  <p class:list={['coord-marker', primaryCoordClass]} set:html={primaryCoord} />
+  <p class:list={['coord-marker', secondaryCoordClass]} set:html={secondaryCoord} />
+</div>

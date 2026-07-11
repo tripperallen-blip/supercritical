@@ -1,0 +1,105 @@
+---
+import Section from '../../components/Section.astro';
+import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
+
+const beats = [
+  'The Intelligence Economy is driving one of the largest increases in electricity demand in modern history.',
+  'Artificial intelligence, data centers, electrification, industrial growth, and energy security priorities are accelerating interest in nuclear power.',
+  'As nuclear capacity expands, demand for fuel production infrastructure is expected to increase across the global fuel cycle.',
+  'SuperCritical is developing infrastructure designed to participate in this long-term opportunity.',
+];
+---
+
+<Section id="market-opportunity" fullHeight={false} class="bg-navy-mid">
+  <CoordinatesBackground side="right" vertical="top" />
+
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
+    <div class="market-build mx-auto max-w-4xl">
+      <p class="market-build-step section-label mb-4" data-market-build>Market Opportunity</p>
+      <h2
+        class="market-build-step headline-display mb-12 text-3xl text-white md:mb-16 md:text-5xl"
+        data-market-build
+      >
+        A Structural Fuel Supply Opportunity
+      </h2>
+
+      <div class="space-y-6 md:space-y-8">
+        {
+          beats.map((beat, index) => (
+            <p
+              class:list={[
+                'market-build-step text-sm leading-relaxed md:text-base lg:text-lg',
+                index < beats.length - 1 ? 'text-white/75' : 'headline-display text-accent md:text-xl',
+              ]}
+              data-market-build
+            >
+              {beat}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  function waitForReveal(el, duration) {
+    return new Promise((resolve) => {
+      let settled = false;
+
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        el.removeEventListener('transitionend', onEnd);
+        resolve();
+      };
+
+      const onEnd = (event) => {
+        if (event.target !== el) return;
+        finish();
+      };
+
+      el.addEventListener('transitionend', onEnd);
+      el.classList.add('is-visible');
+      window.setTimeout(finish, duration);
+    });
+  }
+
+  function pause(ms) {
+    return new Promise((resolve) => {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  async function runMarketBuild(section) {
+    const steps = section.querySelectorAll('[data-market-build]');
+
+    for (const step of steps) {
+      await waitForReveal(step, 550);
+      await pause(100);
+    }
+  }
+
+  function initMarketBuild() {
+    const section = document.querySelector('.market-build');
+    if (!section || section.dataset.marketBuildReady === 'true') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          section.dataset.marketBuildReady = 'true';
+          observer.disconnect();
+          runMarketBuild(section);
+        });
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(section);
+  }
+
+  initMarketBuild();
+  document.addEventListener('astro:page-load', initMarketBuild);
+</script>

@@ -25,7 +25,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
     background-color: var(--color-abyss);
     color: var(--color-foam);
   }
@@ -44,11 +43,6 @@
 }
 
 @layer utilities {
-  .section-snap {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
   .text-gradient-teal {
     background: linear-gradient(135deg, var(--color-teal-glow), var(--color-teal-dim));
     -webkit-background-clip: text;
@@ -79,6 +73,55 @@
     font-size: 11px;
     letter-spacing: 0.14em;
     color: rgb(126 184 212 / 0.45);
+  }
+
+  .section-coord-marker,
+  .coord-marker {
+    position: absolute;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: rgb(126 184 212 / 0.32);
+    white-space: nowrap;
+  }
+
+  .section-measure-line,
+  .coord-measure-line {
+    position: absolute;
+    height: 1px;
+    background-color: rgb(255 255 255 / 0.14);
+  }
+
+  .section-measure-line,
+  .coord-measure-line--from-right {
+    right: 0;
+  }
+
+  .coord-measure-line--from-left {
+    left: 0;
+  }
+
+  .section-measure-line::before,
+  .section-measure-line::after,
+  .coord-measure-line::before,
+  .coord-measure-line::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 1px;
+    height: 12px;
+    background-color: rgb(255 255 255 / 0.2);
+    transform: translateY(-50%);
+  }
+
+  .section-measure-line::before,
+  .coord-measure-line::before {
+    left: 0;
+  }
+
+  .section-measure-line::after,
+  .coord-measure-line::after {
+    right: 0;
   }
 
   .hero-content-group {
@@ -248,6 +291,101 @@
     background-color: rgb(10 22 40 / 0.7);
   }
 
+  .section-ghost-overlay {
+    background-color: rgb(10 22 40 / 0.85);
+  }
+
+  .section-ghost-overlay-heavy {
+    background-color: rgb(10 22 40 / 0.92);
+  }
+
+  .section-ghost-overlay-closing {
+    background-color: rgb(5 13 26 / 0.92);
+  }
+
+  .section-topography-canyon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1000' viewBox='0 0 1200 1000'%3E%3Cg fill='none' stroke='%237eb8d4' stroke-width='0.5' opacity='0.11'%3E%3Cpath d='M0 80 Q220 100 380 260 Q480 400 440 580 Q400 760 560 1000'/%3E%3Cpath d='M0 220 Q260 240 420 400 Q520 540 480 720 Q440 900 600 1000'/%3E%3Cpath d='M60 0 Q280 60 440 220 Q540 360 500 520'/%3E%3Cpath d='M1200 80 Q980 100 820 260 Q720 400 760 580 Q800 760 640 1000'/%3E%3Cpath d='M1200 220 Q940 240 780 400 Q680 540 720 720 Q760 900 600 1000'/%3E%3Cpath d='M1140 0 Q920 60 760 220 Q660 360 700 520'/%3E%3Cpath d='M460 280 Q600 268 740 280'/%3E%3Cpath d='M500 460 Q600 448 700 460'/%3E%3Cpath d='M530 640 Q600 632 670 640'/%3E%3Cpath d='M555 820 Q600 815 645 820'/%3E%3Cpath d='M340 180 Q600 160 860 180'/%3E%3Cpath d='M380 360 Q600 345 820 360'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 52%, black 16%, transparent 100%);
+  }
+
+  .section-topography-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='960' viewBox='0 0 960 960'%3E%3Cg fill='none' stroke='%237eb8d4' stroke-width='0.55' opacity='0.11'%3E%3Cpath d='M-40 120 C180 70 320 170 520 120 S860 70 1000 120'/%3E%3Cpath d='M-40 210 C220 160 360 260 560 210 S880 160 1000 210'/%3E%3Cpath d='M-40 300 C160 250 400 350 600 300 S840 250 1000 300'/%3E%3Cpath d='M-40 390 C240 340 380 440 580 390 S900 340 1000 390'/%3E%3Cpath d='M-40 480 C180 430 420 530 620 480 S860 430 1000 480'/%3E%3Cpath d='M-40 570 C200 520 360 620 560 570 S820 520 1000 570'/%3E%3Cpath d='M-40 660 C160 610 440 710 640 660 S880 610 1000 660'/%3E%3Cpath d='M-40 750 C220 700 400 800 600 750 S860 700 1000 750'/%3E%3Cpath d='M-40 840 C180 790 380 890 580 840 S900 790 1000 840'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 960px 960px;
+    background-position: center;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, black 15%, transparent 100%);
+  }
+
+  .section-topography-mountain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Cg fill='none' stroke='%237eb8d4' stroke-width='0.5' opacity='0.13'%3E%3Cpath d='M-40 680 Q180 520 400 380 Q620 240 800 380 Q1020 520 1240 680'/%3E%3Cpath d='M-40 600 Q200 450 420 320 Q640 190 820 320 Q1040 450 1240 600'/%3E%3Cpath d='M-40 520 Q220 380 440 260 Q660 140 840 260 Q1060 380 1240 520'/%3E%3Cpath d='M-40 440 Q240 310 460 200 Q680 90 860 200 Q1080 310 1240 440'/%3E%3Cpath d='M80 760 Q300 620 480 500 Q660 620 880 760'/%3E%3Cpath d='M160 720 Q360 590 520 480 Q680 590 880 720'/%3E%3Cpath d='M240 680 Q400 560 560 460 Q720 560 880 680'/%3E%3Cpath d='M120 560 Q280 430 400 340 Q520 430 680 560'/%3E%3Cpath d='M200 500 Q340 390 480 310 Q620 390 760 500'/%3E%3Cpath d='M280 440 Q400 340 520 270 Q640 340 760 440'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center bottom;
+    mask-image: radial-gradient(ellipse 95% 85% at 50% 70%, black 18%, transparent 100%);
+  }
+
+  .section-topography-valley {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Cg fill='none' stroke='%237eb8d4' stroke-width='0.5' opacity='0.075'%3E%3Cpath d='M-30 620 Q220 470 410 560 Q620 390 820 530 Q1020 450 1230 610'/%3E%3Cpath d='M60 540 Q310 410 520 490 Q710 340 940 470 Q1100 400 1180 560'/%3E%3Cpath d='M-10 700 Q260 580 480 660 Q690 520 910 640 Q1080 560 1210 690'/%3E%3Cpath d='M140 460 Q380 350 590 420 Q760 290 980 400 Q1140 330 1190 480'/%3E%3Cpath d='M40 780 Q300 670 540 740 Q720 610 960 710 Q1090 650 1170 770'/%3E%3Cpath d='M200 380 Q420 300 600 360 Q780 250 1000 340'/%3E%3Cpath d='M90 660 Q340 560 560 620 Q740 500 1010 590'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center 60%;
+    mask-image: radial-gradient(ellipse 92% 78% at 48% 58%, black 12%, transparent 100%);
+  }
+
+  .section-topography-rivers {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1000' viewBox='0 0 1200 1000'%3E%3Cg fill='none' stroke='%237eb8d4' stroke-width='0.5' opacity='0.15'%3E%3Cpath d='M820 0 C760 140 900 260 800 420 C700 580 880 720 780 880 C680 1040 850 920 810 1000'/%3E%3Cpath d='M860 80 C800 200 920 310 830 450 C740 590 910 710 840 830'/%3E%3Cpath d='M780 60 C720 180 840 290 750 430'/%3E%3Cpath d='M40 120 C200 160 320 240 520 300 C620 330 700 400 780 420'/%3E%3Cpath d='M280 60 C340 140 420 200 520 300'/%3E%3Cpath d='M60 620 C240 640 380 720 560 760 C680 790 720 840 780 880'/%3E%3Cpath d='M180 0 C140 180 260 340 200 520 C140 700 280 820 220 1000'/%3E%3Cpath d='M520 540 C580 600 620 680 640 760'/%3E%3Cpath d='M980 200 C1040 320 960 440 1020 560 C1080 680 1000 800 1060 920'/%3E%3Cpath d='M-20 420 C180 440 220 580 400 620 C580 660 520 780 680 820'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center;
+    mask-image: radial-gradient(ellipse 94% 82% at 52% 50%, black 14%, transparent 100%);
+  }
+
+  .photo-treatment {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .photo-treatment__line {
+    position: absolute;
+    left: 100%;
+    height: 1px;
+    background-color: rgb(126 184 212 / 0.18);
+    transform: translateY(-50%);
+  }
+
+  .photo-treatment__line::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 1px;
+    height: 8px;
+    background-color: rgb(126 184 212 / 0.216);
+    transform: translateY(-50%);
+  }
+
+  .photo-treatment--bottom {
+    padding-bottom: 4rem;
+  }
+
+  .photo-treatment__line--bottom {
+    top: 100%;
+    left: auto;
+    width: 1px;
+    height: 36px;
+    background-color: rgb(126 184 212 / 0.18);
+    transform: translateX(-50%);
+  }
+
+  .photo-treatment__line--bottom::after {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    width: 8px;
+    height: 1px;
+    transform: translateX(-50%);
+  }
+
   .cycle-step {
     opacity: 0;
     transform: translateY(16px);
@@ -257,6 +395,125 @@
   }
 
   .cycle-step.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cascade-step {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+  }
+
+  .cascade-step.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cascade-arrow {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 450ms ease-out,
+      transform 450ms ease-out;
+    color: var(--color-accent);
+  }
+
+  .cascade-arrow.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .home-grid-item {
+    transition:
+      transform 300ms ease,
+      border-color 300ms ease;
+  }
+
+  .home-grid-item h3 {
+    transition: color 300ms ease;
+  }
+
+  .home-grid-item:hover {
+    transform: translateY(-4px);
+    border-color: rgb(126 184 212 / 0.35);
+  }
+
+  .home-grid-item:hover h3 {
+    color: var(--color-accent);
+  }
+
+  .market-build-step {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+  }
+
+  .market-build-step.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .economics-reveal-item {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+  }
+
+  .economics-reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mission-rule {
+    width: 200px;
+    height: 1px;
+    margin-block: 1.25rem;
+    background-color: rgb(126 184 212 / 0.55);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (min-width: 768px) {
+    .mission-rule {
+      margin-block: 1.5rem;
+    }
+  }
+
+  .mission-rule.is-visible {
+    transform: scaleX(1);
+  }
+
+  .positioning-reveal-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 220ms ease-out,
+      transform 220ms ease-out;
+  }
+
+  .positioning-reveal-word.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .intelligence-quote-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+  }
+
+  .intelligence-quote-reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
   }
@@ -317,6 +574,17 @@
     transform: translateY(0);
   }
 
+  .business-model-item {
+    transition:
+      transform 300ms ease,
+      background-color 300ms ease;
+  }
+
+  .business-model-item:hover {
+    transform: translateY(-4px);
+    background-color: rgb(255 255 255 / 0.05);
+  }
+
   .roadmap-year {
     font-family: var(--font-family-headline);
     font-size: clamp(3rem, 6vw, 5rem);
@@ -328,6 +596,19 @@
 
   .company-positioning-bg {
     background-color: #050d1a;
+  }
+
+  .section-scroll-under {
+    position: sticky;
+    top: 0;
+    z-index: 0;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .section-scroll-over {
+    position: relative;
+    z-index: 1;
   }
 
   .market-closing-bg {
@@ -385,6 +666,36 @@
 
   .cycle-step,
   .cycle-arrow {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cascade-step,
+  .cascade-arrow {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .market-build-step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .economics-reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .mission-rule {
+    transform: scaleX(1) !important;
+  }
+
+  .positioning-reveal-word {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .intelligence-quote-reveal {
     opacity: 1 !important;
     transform: none !important;
   }

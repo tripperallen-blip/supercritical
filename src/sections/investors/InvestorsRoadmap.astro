@@ -1,6 +1,9 @@
 ---
 import Section from '../../components/Section.astro';
 
+const backgroundImage =
+  '/Global-D_Waterline_Action_Close-Up_Eye-level_telephoto_shot_o_b88669cd-e501-47d9-ada3-da77b66b3f49_2.png';
+
 const roadmap = [
   {
     year: '2026',
@@ -24,6 +27,15 @@ const roadmap = [
 ---
 
 <Section id="investors-roadmap" fullHeight={false} class="bg-navy">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div
+      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+      style={`background-image: url('${backgroundImage}')`}
+    >
+    </div>
+    <div class="absolute inset-0 bg-navy/90"></div>
+  </div>
+
   <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
     <div class="mx-auto max-w-6xl">
       <p class="section-label mb-4">Development Roadmap</p>

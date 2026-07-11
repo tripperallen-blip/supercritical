@@ -9,6 +9,7 @@ interface Props {
   align?: 'left' | 'right';
   image?: string;
   showLabel?: boolean;
+  contentClass?: string;
 }
 
 const {
@@ -18,6 +19,7 @@ const {
   align = 'left',
   image = HERO_IMAGE,
   showLabel = true,
+  contentClass = '',
 } = Astro.props;
 
 const hasSubline = Astro.slots.has('default');
@@ -39,6 +41,7 @@ const hasSubline = Astro.slots.has('default');
       class:list={[
         'w-full md:w-3/5',
         align === 'right' && 'md:ml-auto',
+        contentClass,
       ]}
     >
       <div class="hero-content-group">

@@ -1,0 +1,52 @@
+---
+import Section from '../../components/Section.astro';
+
+const team = [
+  {
+    name: 'Neal Froneman',
+    bio: 'Former CEO of Uranium One and Sibanye-Stillwater. Built and operated global-scale resource businesses across multiple jurisdictions.',
+  },
+  {
+    name: 'Canon Bryan',
+    bio: 'Entrepreneur and infrastructure builder with multiple billion-dollar exits, including Uranium Energy Corp and Terrestrial Energy.',
+  },
+  {
+    name: 'Clayton Scott',
+    bio: 'Senior leadership experience throughout the nuclear sector, including fuel, reactor technology, power plant construction and engineering.',
+  },
+  {
+    name: 'Tunggul Tobing',
+    bio: 'Global mining finance and capital markets executive, including finance leadership roles at Rolls Royce, Inco and Terrestrial Energy.',
+  },
+];
+---
+
+<Section id="leadership" fullHeight={false} class="bg-navy-mid">
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
+    <div class="mx-auto max-w-6xl">
+      <p class="section-label mb-4">Leadership</p>
+      <h2 class="headline-display mb-6 text-3xl text-white md:text-5xl">The Team to Build It</h2>
+      <p class="mb-16 max-w-3xl text-sm leading-relaxed text-white/75 md:mb-20 md:text-base">
+        SuperCritical's leadership combines experience building, financing, and operating
+        multi-billion-dollar energy, mining, industrial, and infrastructure companies.
+      </p>
+
+      <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {
+          team.map((member) => (
+            <article>
+              <div
+                class="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-white/15 bg-navy"
+                aria-hidden="true"
+              >
+                <div class="h-24 w-24 rounded-full bg-white/5"></div>
+              </div>
+              <h3 class="headline-display mb-3 text-base text-white md:text-lg">{member.name}</h3>
+              <p class="text-xs leading-relaxed text-white/65 md:text-sm">{member.bio}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Section>

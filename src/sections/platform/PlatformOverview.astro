@@ -1,5 +1,6 @@
 ---
 import Section from '../../components/Section.astro';
+import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 
 const statements = [
   'Traditional uranium production begins with discovering a deposit.',
@@ -9,18 +10,24 @@ const statements = [
 ---
 
 <Section id="platform-overview" fullHeight={false} class="bg-navy">
+  <CoordinatesBackground side="right" vertical="middle" />
+
   <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
     <div class="mx-auto max-w-5xl">
+      <p class="section-label mb-4">Overview</p>
       <h2
         class="headline-display mb-16 max-w-3xl text-3xl leading-tight text-white md:mb-24 md:text-5xl lg:text-6xl"
       >
         Infrastructure Designed for Continuous Production
       </h2>
 
-      <div class="space-y-8 md:space-y-10 lg:space-y-12">
+      <div class="platform-overview-reveal space-y-8 md:space-y-10 lg:space-y-12">
         {
           statements.map((statement) => (
-            <p class="overview-statement headline-display max-w-3xl text-lg leading-relaxed md:text-xl lg:text-2xl">
+            <p
+              class="economics-reveal-item overview-statement headline-display max-w-3xl text-lg leading-relaxed md:text-xl lg:text-2xl"
+              data-platform-overview-item
+            >
               {statement}
             </p>
           ))
@@ -29,3 +36,65 @@ const statements = [
     </div>
   </div>
 </Section>
+
+<script>
+  function waitForReveal(el, duration) {
+    return new Promise((resolve) => {
+      let settled = false;
+
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        el.removeEventListener('transitionend', onEnd);
+        resolve();
+      };
+
+      const onEnd = (event) => {
+        if (event.target !== el) return;
+        finish();
+      };
+
+      el.addEventListener('transitionend', onEnd);
+      el.classList.add('is-visible');
+      window.setTimeout(finish, duration);
+    });
+  }
+
+  function pause(ms) {
+    return new Promise((resolve) => {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  async function runPlatformOverviewReveal(container) {
+    const items = container.querySelectorAll('[data-platform-overview-item]');
+
+    for (const item of items) {
+      await waitForReveal(item, 550);
+      await pause(120);
+    }
+  }
+
+  function initPlatformOverviewReveal() {
+    const container = document.querySelector('.platform-overview-reveal');
+    if (!container || container.dataset.platformOverviewReady === 'true') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          container.dataset.platformOverviewReady = 'true';
+          observer.disconnect();
+          runPlatformOverviewReveal(container);
+        });
+      },
+      { threshold: 0.3 },
+    );
+
+    observer.observe(container);
+  }
+
+  initPlatformOverviewReveal();
+  document.addEventListener('astro:page-load', initPlatformOverviewReveal);
+</script>

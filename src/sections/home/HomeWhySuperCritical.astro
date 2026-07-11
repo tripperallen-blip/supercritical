@@ -1,0 +1,65 @@
+---
+import Section from '../../components/Section.astro';
+
+const backgroundImage =
+  '/Global-D_Offshore_Pier_Wide_Operational_Shot_Industrial_drone_f3d7e86d-c1f7-45d0-b243-cda149b6ce41_0.png';
+
+const items = [
+  {
+    title: 'Positioned at the Bottleneck',
+    description:
+      'Nuclear energy cannot scale without fuel. SuperCritical is focused on one of the most important constraints in the future energy system.',
+  },
+  {
+    title: 'Exclusive DOE Technology',
+    description:
+      'Exclusive rights to technology developed through decades of U.S. Department of Energy research.',
+  },
+  {
+    title: 'Infrastructure, Not Mining',
+    description:
+      'Production scales through infrastructure deployment rather than exploration success and resource discovery.',
+  },
+  {
+    title: 'National Security Relevance',
+    description:
+      "The United States operates the world's largest nuclear fleet while remaining heavily dependent on foreign uranium supply.",
+  },
+  {
+    title: 'Designed for Scale',
+    description:
+      'Modular production systems provide a pathway toward infrastructure-style growth and expansion.',
+  },
+];
+---
+
+<Section id="why-supercritical" fullHeight={false} class="bg-navy-mid">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div
+      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+      style={`background-image: url('${backgroundImage}')`}
+    >
+    </div>
+    <div class="absolute inset-0 bg-navy/90"></div>
+  </div>
+
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
+    <div class="mx-auto max-w-6xl">
+      <p class="section-label mb-4">Why SuperCritical</p>
+      <h2 class="headline-display mb-16 max-w-4xl text-3xl text-white md:mb-20 md:text-5xl">
+        Building the Fuel Layer of the Intelligence Economy
+      </h2>
+
+      <div class="grid gap-8 md:grid-cols-2 md:gap-x-12 md:gap-y-10">
+        {
+          items.map((item) => (
+            <article class="home-grid-item border-t border-white/15 pt-6">
+              <h3 class="headline-display mb-3 text-lg text-white md:text-xl">{item.title}</h3>
+              <p class="text-sm leading-relaxed text-white/70 md:text-base">{item.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Section>

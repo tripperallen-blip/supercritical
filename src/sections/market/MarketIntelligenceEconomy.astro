@@ -1,8 +1,11 @@
 ---
 import Section from '../../components/Section.astro';
+import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 ---
 
 <Section id="market-intelligence" fullHeight={false} class="bg-navy">
+  <CoordinatesBackground side="right" vertical="top" />
+
   <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
     <div class="mx-auto max-w-5xl">
       <p class="section-label mb-4">The Intelligence Economy</p>
@@ -10,11 +13,14 @@ import Section from '../../components/Section.astro';
         A New Era of Electricity Demand
       </h2>
 
-      <blockquote class="display-quote mx-auto mb-12 max-w-3xl text-center md:mb-16">
+      <blockquote
+        class="display-quote intelligence-quote-reveal mb-12 max-w-3xl md:mb-16"
+        data-intelligence-quote
+      >
         Computing capacity ultimately depends on energy capacity.
       </blockquote>
 
-      <p class="mx-auto max-w-3xl text-center text-sm leading-relaxed text-white/80 md:text-base lg:text-lg">
+      <p class="max-w-3xl text-sm leading-relaxed text-white/80 md:text-base lg:text-lg">
         Artificial intelligence, advanced manufacturing, electrification, and digital infrastructure
         are increasing demand for reliable electricity. The future economy will require enormous
         quantities of power.
@@ -22,3 +28,31 @@ import Section from '../../components/Section.astro';
     </div>
   </div>
 </Section>
+
+<script>
+  function initIntelligenceQuoteReveal() {
+    const quote = document.querySelector('[data-intelligence-quote]');
+    if (!quote || quote.dataset.intelligenceQuoteReady === 'true') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          quote.dataset.intelligenceQuoteReady = 'true';
+          observer.disconnect();
+
+          window.setTimeout(() => {
+            quote.classList.add('is-visible');
+          }, 1000);
+        });
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(quote);
+  }
+
+  initIntelligenceQuoteReveal();
+  document.addEventListener('astro:page-load', initIntelligenceQuoteReveal);
+</script>

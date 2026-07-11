@@ -1,5 +1,6 @@
 ---
 import Section from '../../components/Section.astro';
+import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 
 const statements = [
   {
@@ -18,33 +19,103 @@ const statements = [
 ---
 
 <Section id="investors-why-now" fullHeight={false} class="market-constraint-bg">
+  <CoordinatesBackground side="right" vertical="middle" />
+
   <div class="relative z-10 w-full px-6 py-32 md:px-[60px] md:py-40 lg:py-48">
     <div class="mx-auto max-w-5xl">
       <p class="section-label mb-16 md:mb-20">Why Now</p>
-      <h2 class="headline-display mb-16 text-3xl text-white md:mb-24 md:text-5xl lg:text-6xl">
+      <h2 class="headline-display mb-[2.05rem] text-3xl text-white md:mb-[2.87rem] md:text-5xl lg:mb-[3.28rem] lg:text-6xl">
         A Structural Opportunity
       </h2>
 
-      <div class="space-y-10 md:space-y-14 lg:space-y-16">
+      <div class="investors-why-now-reveal space-y-[2.05rem] md:space-y-[2.87rem] lg:space-y-[3.28rem]">
         {
           statements.map((statement) => (
             <p
               class:list={[
-                'headline-display max-w-4xl leading-snug text-white',
-                statement.weight === 'normal' && 'text-xl md:text-2xl lg:text-3xl text-white/70',
-                statement.weight === 'medium' && 'text-2xl md:text-3xl lg:text-4xl text-white/85',
-                statement.weight === 'strong' && 'text-2xl md:text-3xl lg:text-4xl',
+                'economics-reveal-item headline-display max-w-4xl leading-snug text-white',
+                statement.weight === 'normal' &&
+                  'text-[1.025rem] md:text-[1.23rem] lg:text-[1.5375rem] text-white/70',
+                statement.weight === 'medium' &&
+                  'text-[1.23rem] md:text-[1.5375rem] lg:text-[1.845rem] text-white/85',
+                statement.weight === 'strong' && 'text-[1.23rem] md:text-[1.5375rem] lg:text-[1.845rem]',
               ]}
+              data-investors-why-now-item
             >
               {statement.text}
             </p>
           ))
         }
-      </div>
 
-      <p class="headline-display mt-20 max-w-4xl text-2xl leading-snug text-white md:mt-28 md:text-3xl lg:mt-32 lg:text-4xl">
-        SuperCritical is positioning itself at the intersection of these trends.
-      </p>
+        <p
+          class="economics-reveal-item headline-display max-w-4xl text-[1.23rem] leading-snug text-accent md:text-[1.5375rem] lg:text-[1.845rem]"
+          data-investors-why-now-item
+        >
+          SuperCritical is positioning itself at the intersection of these trends.
+        </p>
+      </div>
     </div>
   </div>
 </Section>
+
+<script>
+  function waitForReveal(el, duration) {
+    return new Promise((resolve) => {
+      let settled = false;
+
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        el.removeEventListener('transitionend', onEnd);
+        resolve();
+      };
+
+      const onEnd = (event) => {
+        if (event.target !== el) return;
+        finish();
+      };
+
+      el.addEventListener('transitionend', onEnd);
+      el.classList.add('is-visible');
+      window.setTimeout(finish, duration);
+    });
+  }
+
+  function pause(ms) {
+    return new Promise((resolve) => {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  async function runInvestorsWhyNowReveal(container) {
+    const items = container.querySelectorAll('[data-investors-why-now-item]');
+
+    for (const item of items) {
+      await waitForReveal(item, 550);
+      await pause(120);
+    }
+  }
+
+  function initInvestorsWhyNowReveal() {
+    const container = document.querySelector('#investors-why-now');
+    if (!container || container.dataset.investorsWhyNowReady === 'true') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          container.dataset.investorsWhyNowReady = 'true';
+          observer.disconnect();
+          runInvestorsWhyNowReveal(container);
+        });
+      },
+      { threshold: 0.3 },
+    );
+
+    observer.observe(container);
+  }
+
+  initInvestorsWhyNowReveal();
+  document.addEventListener('astro:page-load', initInvestorsWhyNowReveal);
+</script>

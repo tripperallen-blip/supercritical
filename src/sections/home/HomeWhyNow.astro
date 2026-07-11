@@ -1,0 +1,129 @@
+---
+import Section from '../../components/Section.astro';
+
+const cascadeItems = [
+  'Artificial Intelligence',
+  'Electricity',
+  'Nuclear Power',
+  'Fuel',
+];
+---
+
+<Section id="why-now" fullHeight={false} class="bg-navy">
+  <div class="section-topography-canyon pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
+    <div class="mx-auto max-w-6xl">
+      <p class="section-label mb-4">Why Now</p>
+      <h2 class="headline-display mb-16 max-w-3xl text-3xl text-white md:mb-20 md:text-5xl">
+        Nuclear Doesn't Scale Without Fuel
+      </h2>
+
+      <div class="grid gap-16 md:grid-cols-2 md:gap-20">
+        <div class="cascade-flow flex flex-col items-start gap-4">
+          {
+            cascadeItems.map((item, index) => (
+              <>
+                <p
+                  class="cascade-step headline-display text-xl tracking-wide text-white uppercase md:text-2xl lg:text-3xl"
+                  data-cascade-step
+                >
+                  {item}
+                </p>
+                {index < cascadeItems.length - 1 && (
+                  <span class="cascade-arrow text-2xl md:text-3xl" data-cascade-arrow aria-hidden="true">
+                    ↓
+                  </span>
+                )}
+              </>
+            ))
+          }
+        </div>
+
+        <div class="space-y-6 text-sm leading-relaxed text-white/80 md:text-base lg:text-lg">
+          <p>
+            Artificial intelligence, advanced manufacturing, electrification, and data centers are
+            driving unprecedented demand for reliable electricity. As governments and industry race to
+            secure future energy supplies, nuclear power is increasingly viewed as a critical source
+            of reliable, around-the-clock generation.
+          </p>
+          <p>
+            Yet one of the industry's least appreciated constraints remains fuel.{' '}
+            <span class="font-semibold text-accent">
+              The next era of nuclear expansion will require new fuel production infrastructure.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  function waitForReveal(el, duration) {
+    return new Promise((resolve) => {
+      let settled = false;
+
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        el.removeEventListener('transitionend', onEnd);
+        resolve();
+      };
+
+      const onEnd = (event) => {
+        if (event.target !== el) return;
+        finish();
+      };
+
+      el.addEventListener('transitionend', onEnd);
+      el.classList.add('is-visible');
+      window.setTimeout(finish, duration);
+    });
+  }
+
+  function pause(ms) {
+    return new Promise((resolve) => {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  async function runCascade(flow) {
+    const steps = flow.querySelectorAll('[data-cascade-step]');
+    const arrows = flow.querySelectorAll('[data-cascade-arrow]');
+
+    for (let index = 0; index < steps.length; index += 1) {
+      await waitForReveal(steps[index], 550);
+      await pause(120);
+
+      const arrow = arrows[index];
+      if (arrow) {
+        await waitForReveal(arrow, 500);
+        await pause(120);
+      }
+    }
+  }
+
+  function initCascadeFlow() {
+    const flow = document.querySelector('.cascade-flow');
+    if (!flow || flow.dataset.cascadeReady === 'true') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          flow.dataset.cascadeReady = 'true';
+          observer.disconnect();
+          runCascade(flow);
+        });
+      },
+      { threshold: 0.3 },
+    );
+
+    observer.observe(flow);
+  }
+
+  initCascadeFlow();
+  document.addEventListener('astro:page-load', initCascadeFlow);
+</script>

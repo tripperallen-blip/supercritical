@@ -18,6 +18,8 @@ const statements = [
 ---
 
 <Section id="market-fuel-constraint" fullHeight={false} class="market-constraint-bg">
+  <div class="section-topography-pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
   <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
     <div class="mx-auto max-w-5xl">
       <p class="section-label mb-4">The Fuel Constraint</p>
@@ -25,16 +27,17 @@ const statements = [
         Nuclear Doesn't Scale Without Fuel
       </h2>
 
-      <div class="space-y-10 md:space-y-14 lg:space-y-16">
+      <div class="fuel-constraint-reveal space-y-10 md:space-y-14 lg:space-y-16">
         {
           statements.map((statement) => (
             <p
               class:list={[
-                'headline-display max-w-4xl leading-snug text-white/70',
+                'economics-reveal-item headline-display max-w-4xl leading-snug text-white/70',
                 statement.conclusion
                   ? 'text-2xl text-white md:text-3xl lg:text-4xl'
                   : 'text-lg md:text-xl lg:text-2xl',
               ]}
+              data-fuel-constraint-item
             >
               {statement.text}
             </p>
@@ -44,3 +47,65 @@ const statements = [
     </div>
   </div>
 </Section>
+
+<script>
+  function waitForReveal(el, duration) {
+    return new Promise((resolve) => {
+      let settled = false;
+
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        el.removeEventListener('transitionend', onEnd);
+        resolve();
+      };
+
+      const onEnd = (event) => {
+        if (event.target !== el) return;
+        finish();
+      };
+
+      el.addEventListener('transitionend', onEnd);
+      el.classList.add('is-visible');
+      window.setTimeout(finish, duration);
+    });
+  }
+
+  function pause(ms) {
+    return new Promise((resolve) => {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  async function runFuelConstraintReveal(container) {
+    const items = container.querySelectorAll('[data-fuel-constraint-item]');
+
+    for (const item of items) {
+      await waitForReveal(item, 550);
+      await pause(120);
+    }
+  }
+
+  function initFuelConstraintReveal() {
+    const container = document.querySelector('.fuel-constraint-reveal');
+    if (!container || container.dataset.fuelConstraintReady === 'true') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          container.dataset.fuelConstraintReady = 'true';
+          observer.disconnect();
+          runFuelConstraintReveal(container);
+        });
+      },
+      { threshold: 0.3 },
+    );
+
+    observer.observe(container);
+  }
+
+  initFuelConstraintReveal();
+  document.addEventListener('astro:page-load', initFuelConstraintReveal);
+</script>

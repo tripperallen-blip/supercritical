@@ -1,5 +1,6 @@
 ---
 import Section from '../../components/Section.astro';
+import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 
 const items = [
   'Artificial Intelligence',
@@ -11,18 +12,20 @@ const items = [
 ---
 
 <Section id="investors-thesis" fullHeight={false} class="bg-navy">
+  <CoordinatesBackground side="right" vertical="bottom" />
+
   <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
     <div class="mx-auto max-w-5xl">
-      <p class="section-label mb-4">Investment Thesis</p>
-      <h2 class="headline-display mb-16 max-w-3xl text-3xl text-white md:mb-24 md:text-5xl">
+      <p class="section-label mb-[0.85rem]">Investment Thesis</p>
+      <h2 class="headline-display mb-[2.72rem] max-w-3xl text-3xl text-white md:mb-[4.08rem] md:text-5xl">
         The Company sits at the intersection of:
       </h2>
 
-      <div class="thesis-list space-y-8 md:space-y-10 lg:space-y-12">
+      <div class="thesis-list space-y-[1.7rem] md:space-y-[2.125rem] lg:space-y-[2.55rem]">
         {
           items.map((item) => (
             <p
-              class="thesis-item headline-display text-2xl text-white md:text-3xl lg:text-4xl"
+              class="thesis-item headline-display text-[1.215rem] text-white md:text-[1.51875rem] lg:text-[1.8225rem]"
               data-thesis-item
             >
               {item}

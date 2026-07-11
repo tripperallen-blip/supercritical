@@ -1,0 +1,105 @@
+---
+import Section from '../../components/Section.astro';
+
+const backgroundImage = '/Hero%20v1.01a%20-%20Server%20Rack.png';
+
+const lines = [
+  {
+    text: 'The Intelligence Economy requires electricity.',
+    class: 'text-white text-[1.45125rem] md:text-[1.7415rem] lg:text-[2.322rem]',
+  },
+  {
+    text: 'Electricity increasingly requires nuclear power.',
+    class: 'text-white text-[1.45125rem] md:text-[1.7415rem] lg:text-[2.322rem]',
+  },
+  {
+    text: 'Nuclear power requires fuel.',
+    class: 'text-subline text-[1.7415rem] md:text-[2.322rem] lg:text-[2.9025rem]',
+  },
+];
+---
+
+<Section id="closing" fullHeight={false} class="company-positioning-bg">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div
+      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+      style={`background-image: url('${backgroundImage}')`}
+    >
+    </div>
+    <div class="section-ghost-overlay-closing absolute inset-0"></div>
+  </div>
+
+  <div class="relative z-10 w-full px-6 py-32 md:px-[60px] md:py-40 lg:py-56">
+    <div class="home-closing-reveal mx-auto max-w-5xl space-y-10 text-center md:space-y-14 lg:space-y-16">
+      {
+        lines.map((line) => (
+          <p class:list={['economics-reveal-item headline-display leading-snug', line.class]} data-closing-line>
+            {line.text}
+          </p>
+        ))
+      }
+    </div>
+  </div>
+</Section>
+
+<script>
+  function waitForReveal(el, duration) {
+    return new Promise((resolve) => {
+      let settled = false;
+
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        el.removeEventListener('transitionend', onEnd);
+        resolve();
+      };
+
+      const onEnd = (event) => {
+        if (event.target !== el) return;
+        finish();
+      };
+
+      el.addEventListener('transitionend', onEnd);
+      el.classList.add('is-visible');
+      window.setTimeout(finish, duration);
+    });
+  }
+
+  function pause(ms) {
+    return new Promise((resolve) => {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  async function runClosingReveal(container) {
+    const items = container.querySelectorAll('[data-closing-line]');
+
+    for (const item of items) {
+      await waitForReveal(item, 550);
+      await pause(120);
+    }
+  }
+
+  function initClosingReveal() {
+    const container = document.querySelector('.home-closing-reveal');
+    if (!container || container.dataset.closingReady === 'true') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          container.dataset.closingReady = 'true';
+          observer.disconnect();
+          runClosingReveal(container);
+        });
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(container);
+  }
+
+  initClosingReveal();
+  document.addEventListener('astro:page-load', initClosingReveal);
+</script>

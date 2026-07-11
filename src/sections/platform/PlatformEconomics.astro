@@ -10,6 +10,8 @@ const economicsItems = [
 ---
 
 <Section id="platform-economics" fullHeight={false} class="bg-navy-mid">
+  <div class="section-topography-valley pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
   <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
     <div class="mx-auto max-w-6xl">
       <p class="section-label mb-12 md:mb-16">Infrastructure Economics</p>
@@ -23,10 +25,10 @@ const economicsItems = [
         </p>
       </div>
 
-      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      <div class="economics-reveal grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {
           economicsItems.map((item) => (
-            <div class="border-t border-white/15 pt-5">
+            <div class="economics-reveal-item border-t border-white/15 pt-5" data-economics-item>
               <p class="text-xs tracking-[0.2em] text-white/70 uppercase md:text-sm">
                 {item}
               </p>
@@ -37,3 +39,65 @@ const economicsItems = [
     </div>
   </div>
 </Section>
+
+<script>
+  function waitForReveal(el, duration) {
+    return new Promise((resolve) => {
+      let settled = false;
+
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        el.removeEventListener('transitionend', onEnd);
+        resolve();
+      };
+
+      const onEnd = (event) => {
+        if (event.target !== el) return;
+        finish();
+      };
+
+      el.addEventListener('transitionend', onEnd);
+      el.classList.add('is-visible');
+      window.setTimeout(finish, duration);
+    });
+  }
+
+  function pause(ms) {
+    return new Promise((resolve) => {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  async function runEconomicsReveal(container) {
+    const items = container.querySelectorAll('[data-economics-item]');
+
+    for (const item of items) {
+      await waitForReveal(item, 550);
+      await pause(120);
+    }
+  }
+
+  function initEconomicsReveal() {
+    const container = document.querySelector('.economics-reveal');
+    if (!container || container.dataset.economicsReady === 'true') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          container.dataset.economicsReady = 'true';
+          observer.disconnect();
+          runEconomicsReveal(container);
+        });
+      },
+      { threshold: 0.3 },
+    );
+
+    observer.observe(container);
+  }
+
+  initEconomicsReveal();
+  document.addEventListener('astro:page-load', initEconomicsReveal);
+</script>

@@ -1,16 +1,91 @@
 ---
 import Section from '../../components/Section.astro';
+import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
+
+const lines = [
+  {
+    text: 'SuperCritical is not a uranium company—',
+    className: 'text-white',
+  },
+  {
+    text: 'it is building the fuel infrastructure required for the Intelligence Economy.',
+    className: 'text-subline',
+  },
+];
 ---
 
 <Section id="company-positioning" fullHeight={false} class="company-positioning-bg">
+  <CoordinatesBackground side="right" vertical="top" />
+
   <div class="relative z-10 w-full px-6 py-32 md:px-[60px] md:py-40 lg:py-56">
-    <div class="mx-auto max-w-5xl space-y-8 text-center md:space-y-10">
-      <p class="headline-display text-3xl text-white md:text-4xl lg:text-5xl xl:text-6xl">
-        SuperCritical is not a uranium company.
-      </p>
-      <p class="headline-display text-3xl text-subline md:text-4xl lg:text-5xl xl:text-6xl">
-        We are building the fuel infrastructure of the Intelligence Economy.
-      </p>
+    <div class="mx-auto max-w-5xl space-y-8 text-center md:space-y-10" data-positioning-reveal>
+      {
+        lines.map((line) => (
+          <p
+            class:list={[
+              'headline-display text-3xl md:text-4xl lg:text-5xl xl:text-6xl',
+              line.className,
+            ]}
+          >
+            {
+              line.text.split(' ').map((word, index, words) => (
+                <>
+                  <span class="positioning-reveal-word" data-positioning-word>
+                    {word}
+                  </span>
+                  {index < words.length - 1 ? ' ' : ''}
+                </>
+              ))
+            }
+          </p>
+        ))
+      }
     </div>
   </div>
 </Section>
+
+<script>
+  function pause(ms) {
+    return new Promise((resolve) => {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  async function runPositioningWordReveal(container) {
+    const words = container.querySelectorAll('[data-positioning-word]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      words.forEach((word) => word.classList.add('is-visible'));
+      return;
+    }
+
+    for (const word of words) {
+      word.classList.add('is-visible');
+      await pause(42);
+    }
+  }
+
+  function initPositioningReveal() {
+    const container = document.querySelector('[data-positioning-reveal]');
+    if (!container || container.dataset.positioningReady === 'true') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          container.dataset.positioningReady = 'true';
+          observer.disconnect();
+          runPositioningWordReveal(container);
+        });
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(container);
+  }
+
+  initPositioningReveal();
+  document.addEventListener('astro:page-load', initPositioningReveal);
+</script>
