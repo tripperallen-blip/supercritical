@@ -1,6 +1,9 @@
 ---
 import Section from '../../components/Section.astro';
 
+const backgroundImage =
+  '/Global-D_Offshore_Pier_Wide_Operational_Shot_Industrial_drone_f3d7e86d-c1f7-45d0-b243-cda149b6ce41_0.png';
+
 const economicsItems = [
   'Manufacturing Efficiency',
   'Infrastructure Utilization',
@@ -9,8 +12,15 @@ const economicsItems = [
 ];
 ---
 
-<Section id="platform-economics" fullHeight={false} class="bg-navy-mid">
-  <div class="section-topography-valley pointer-events-none absolute inset-0" aria-hidden="true"></div>
+<Section id="platform-economics" fullHeight={false} class="bg-abyss">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div
+      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+      style={`background-image: url('${backgroundImage}')`}
+    >
+    </div>
+    <div class="absolute inset-0 bg-navy/92"></div>
+  </div>
 
   <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
     <div class="mx-auto max-w-6xl">
@@ -24,6 +34,10 @@ const economicsItems = [
           Infrastructure economics are driven by engineering, operations, and scale.
         </p>
       </div>
+
+      <p class="mb-8 text-sm text-white/75 md:mb-10 md:text-base">
+        SuperCritical's model is designed to benefit from:
+      </p>
 
       <div class="economics-reveal grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {

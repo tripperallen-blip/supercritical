@@ -5,7 +5,9 @@ import CoordinatesBackground from '../../components/CoordinatesBackground.astro'
 const statements = [
   'Traditional uranium production begins with discovering a deposit.',
   'SuperCritical begins with building infrastructure.',
-  'Production growth is driven by engineering, manufacturing, and operations. Not resource discovery.',
+  "The Company's platform integrates manufacturing, deployment, recovery, and processing systems into a coordinated production operation.",
+  'Production growth is driven by engineering, manufacturing, and operations.',
+  'Not resource discovery.',
 ];
 ---
 
@@ -16,16 +18,16 @@ const statements = [
     <div class="mx-auto max-w-5xl">
       <p class="section-label mb-4">Overview</p>
       <h2
-        class="headline-display mb-16 max-w-3xl text-3xl leading-tight text-white md:mb-24 md:text-5xl lg:text-6xl"
+        class="headline-display mb-10 max-w-3xl text-3xl leading-tight text-white md:mb-12 md:text-5xl lg:mb-14 lg:text-6xl"
       >
         Infrastructure Designed for Continuous Production
       </h2>
 
-      <div class="platform-overview-reveal space-y-8 md:space-y-10 lg:space-y-12">
+      <div class="platform-overview-reveal space-y-5 md:space-y-6 lg:space-y-7">
         {
           statements.map((statement) => (
             <p
-              class="economics-reveal-item overview-statement headline-display max-w-3xl text-lg leading-relaxed md:text-xl lg:text-2xl"
+              class="economics-reveal-item overview-statement headline-display max-w-3xl text-base leading-snug md:text-lg lg:text-xl"
               data-platform-overview-item
             >
               {statement}
