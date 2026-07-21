@@ -1,6 +1,5 @@
 ---
 import InternalHero from '../../components/InternalHero.astro';
-import { MARKET_HERO_IMAGE } from '../../constants/market';
 ---
 
 <InternalHero
@@ -8,8 +7,6 @@ import { MARKET_HERO_IMAGE } from '../../constants/market';
   label="Market"
   headline="The Fuel Supply Challenge Behind Nuclear Expansion"
   align="right"
-  contentClass="md:mr-[80px]"
-  image={MARKET_HERO_IMAGE}
 >
   <p
     class="hero-fade-up text-sm leading-relaxed text-white sm:text-base md:text-lg"
@@ -18,7 +15,7 @@ import { MARKET_HERO_IMAGE } from '../../constants/market';
     As electricity demand accelerates, nuclear power is becoming increasingly important.
   </p>
   <p
-    class="headline-display hero-fade-up mt-8 text-xl text-white sm:text-2xl md:text-3xl lg:text-4xl"
+    class="market-hero-tagline headline-display hero-fade-up mt-8 text-subline"
     style="animation-delay: 1.15s"
   >
     Nuclear power requires fuel.

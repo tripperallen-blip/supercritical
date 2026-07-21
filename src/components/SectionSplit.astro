@@ -1,0 +1,40 @@
+---
+interface Props {
+  imageSide?: 'left' | 'right';
+  class?: string;
+  copyClass?: string;
+  mediaClass?: string;
+  showMedia?: boolean;
+}
+
+const {
+  imageSide = 'right',
+  class: className = '',
+  copyClass = '',
+  mediaClass = '',
+  showMedia = true,
+} = Astro.props;
+
+const hasMediaSlot = Astro.slots.has('media');
+---
+
+<div
+  class:list={[
+    'section-split',
+    imageSide === 'left' ? 'section-split--image-left' : 'section-split--image-right',
+    className,
+  ]}
+>
+  <div class:list={['section-split__copy', copyClass]}>
+    <slot />
+  </div>
+  {
+    showMedia && (
+      <div class:list={['section-split__media', mediaClass]} aria-hidden={!hasMediaSlot}>
+        <slot name="media">
+          <div class="section-media-placeholder" />
+        </slot>
+      </div>
+    )
+  }
+</div>

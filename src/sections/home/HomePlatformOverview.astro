@@ -10,39 +10,44 @@ const components = [
 ];
 ---
 
-<Section id="platform-overview" fullHeight={false} class="bg-navy">
+<Section id="platform-overview" fullHeight={false} class="bg-section-primary">
   <CoordinatesBackground side="left" vertical="bottom" />
 
   <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
     <div class="mx-auto max-w-6xl">
       <p class="section-label mb-4">Platform</p>
-      <h2 class="headline-display mb-16 text-3xl text-white md:mb-20 md:text-5xl">
+      <h2 class="headline-display mb-16 text-white md:mb-20">
         A Scalable Platform for Nuclear Fuel Production
       </h2>
 
       <div class="grid gap-16 md:grid-cols-2 md:gap-20">
-        <p class="text-sm leading-relaxed text-white/80 md:text-base lg:text-lg">
-          SuperCritical is developing an integrated industrial platform designed to produce nuclear
-          fuel through coordinated manufacturing, deployment, recovery, and refining operations.
-        </p>
+        <div>
+          <p class="text-sm leading-[1.1] text-white/80 md:text-base">
+            SuperCritical is developing an integrated industrial platform designed to produce nuclear
+            fuel through coordinated manufacturing, deployment, recovery, and refining operations.
+          </p>
 
-        <div class="space-y-8">
-          {
-            components.map((component) => (
-              <div class="home-grid-item border-t border-white/15 pt-5">
-                <p class="text-xs tracking-[0.2em] text-white/75 uppercase md:text-sm">
-                  {component}
-                </p>
-              </div>
-            ))
-          }
+          <p class="home-platform-highlight headline-display mt-6 max-w-4xl text-lg text-accent md:mt-8">
+            Unlike traditional mining operations, production capacity expands through infrastructure
+            deployment rather than resource discovery.
+          </p>
+        </div>
+
+        <div>
+          <p class="home-platform-combines-label">The platform combines:</p>
+          <div class="space-y-8">
+            {
+              components.map((component) => (
+                <div class="home-grid-item border-t border-white/15 pt-5">
+                  <p class="text-xs tracking-[0.2em] text-white/75 uppercase md:text-sm">
+                    {component}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
         </div>
       </div>
-
-      <p class="headline-display mt-16 max-w-4xl text-lg text-accent md:mt-20 md:text-xl lg:text-2xl">
-        Unlike traditional mining operations, production capacity expands through infrastructure
-        deployment rather than resource discovery.
-      </p>
     </div>
   </div>
 </Section>

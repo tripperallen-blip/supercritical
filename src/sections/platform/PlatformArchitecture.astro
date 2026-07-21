@@ -29,11 +29,11 @@ const systems = [
 ];
 ---
 
-<Section id="platform-architecture" fullHeight={false} class="bg-navy-mid">
+<Section id="platform-architecture" fullHeight={false} class="bg-section-darkest">
   <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
     <div class="mx-auto max-w-6xl">
       <p class="section-label mb-4">System Architecture</p>
-      <h2 class="headline-display mb-16 max-w-3xl text-3xl text-white md:mb-20 md:text-5xl">
+      <h2 class="headline-display mb-16 max-w-3xl text-white md:mb-20">
         Four Integrated Infrastructure Systems
       </h2>
 
@@ -42,10 +42,10 @@ const systems = [
           systems.map((system) => (
             <article class="platform-card p-8 md:p-10">
               <p class="mb-4 text-sm tracking-[0.2em] text-accent">{system.number}</p>
-              <h3 class="headline-display mb-4 text-xl text-white md:text-2xl">
+              <h3 class="platform-architecture-card-title headline-display mb-4 text-white">
                 {system.title}
               </h3>
-              <p class="text-sm leading-relaxed text-white/70 md:text-base">
+              <p class="text-sm leading-[1.1] text-white/70 md:text-base">
                 {system.description}
               </p>
             </article>

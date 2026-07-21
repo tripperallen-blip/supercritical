@@ -1,26 +1,26 @@
 ---
 import Section from '../../components/Section.astro';
+import SectionSplit from '../../components/SectionSplit.astro';
 import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 ---
 
-<Section id="company-mission" fullHeight={false} class="section-scroll-under !overflow-visible bg-navy">
+<Section id="company-mission" fullHeight={false} class="section-scroll-under !overflow-visible bg-section-secondary">
   <CoordinatesBackground side="left" vertical="bottom" />
 
-  <div class="relative z-10 flex min-h-svh w-full items-center px-6 py-24 md:px-[60px] md:py-32">
-    <div class="mx-auto max-w-5xl -translate-y-[90px] text-center">
-      <p class="section-label mb-12 md:mb-14">Mission</p>
-      <h2 class="headline-display text-3xl text-white md:text-5xl">Our Mission</h2>
+  <SectionSplit imageSide="right" class="min-h-svh">
+    <p class="section-label mb-12 md:mb-14">Mission</p>
+    <h2 class="headline-display text-white">Our Mission</h2>
 
-      <div class="mission-rule mx-auto" data-mission-rule aria-hidden="true"></div>
+    <div class="mission-rule" data-mission-rule aria-hidden="true"></div>
 
-      <p
-        class="headline-display mx-auto max-w-4xl text-2xl leading-snug text-white md:text-3xl lg:text-4xl lg:leading-tight"
-      >
-        To develop and operate scalable nuclear fuel production infrastructure capable of supporting
-        future growth in nuclear energy generation.
-      </p>
-    </div>
-  </div>
+    <p
+      class="mission-statement-reveal headline-display max-w-4xl text-2xl leading-snug text-white md:text-3xl lg:text-4xl lg:leading-tight"
+      data-mission-statement
+    >
+      To develop and operate scalable nuclear fuel production infrastructure capable of supporting
+      future growth in nuclear energy generation.
+    </p>
+  </SectionSplit>
 </Section>
 
 <script>
@@ -46,4 +46,34 @@ import CoordinatesBackground from '../../components/CoordinatesBackground.astro'
 
   initMissionRule();
   document.addEventListener('astro:page-load', initMissionRule);
+
+  function initMissionStatement() {
+    const statement = document.querySelector('[data-mission-statement]');
+    if (!statement || statement.dataset.missionStatementReady === 'true') return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          statement.dataset.missionStatementReady = 'true';
+          observer.disconnect();
+          statement.classList.add('is-visible');
+        });
+      },
+      { threshold: 0.35 },
+    );
+
+    if (prefersReducedMotion) {
+      statement.classList.add('is-visible');
+      return;
+    }
+
+    observer.observe(statement);
+  }
+
+  initMissionStatement();
+  document.addEventListener('astro:page-load', initMissionStatement);
 </script>

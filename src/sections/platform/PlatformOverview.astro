@@ -1,5 +1,6 @@
 ---
 import Section from '../../components/Section.astro';
+import SectionSplit from '../../components/SectionSplit.astro';
 import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 
 const statements = [
@@ -11,32 +12,28 @@ const statements = [
 ];
 ---
 
-<Section id="platform-overview" fullHeight={false} class="bg-navy">
-  <CoordinatesBackground side="right" vertical="middle" />
+<Section id="platform-overview" fullHeight={false} class="bg-section-secondary">
+  <CoordinatesBackground side="left" vertical="middle" />
 
-  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
-    <div class="mx-auto max-w-5xl">
-      <p class="section-label mb-4">Overview</p>
-      <h2
-        class="headline-display mb-10 max-w-3xl text-3xl leading-tight text-white md:mb-12 md:text-5xl lg:mb-14 lg:text-6xl"
-      >
-        Infrastructure Designed for Continuous Production
-      </h2>
+  <SectionSplit imageSide="left">
+    <p class="section-label mb-4">Overview</p>
+    <h2 class="headline-display mb-10 max-w-3xl text-white md:mb-12 lg:mb-14">
+      Infrastructure Designed for Continuous Production
+    </h2>
 
-      <div class="platform-overview-reveal space-y-5 md:space-y-6 lg:space-y-7">
-        {
-          statements.map((statement) => (
-            <p
-              class="economics-reveal-item overview-statement headline-display max-w-3xl text-base leading-snug md:text-lg lg:text-xl"
-              data-platform-overview-item
-            >
-              {statement}
-            </p>
-          ))
-        }
-      </div>
+    <div class="platform-overview-reveal space-y-5 md:space-y-6 lg:space-y-7">
+      {
+        statements.map((statement) => (
+          <p
+            class="economics-reveal-item overview-statement headline-display max-w-3xl leading-snug"
+            data-platform-overview-item
+          >
+            {statement}
+          </p>
+        ))
+      }
     </div>
-  </div>
+  </SectionSplit>
 </Section>
 
 <script>

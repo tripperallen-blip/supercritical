@@ -3,50 +3,77 @@ import Section from '../../components/Section.astro';
 
 const team = [
   {
-    name: 'Cameron Bryan',
+    name: 'Canon Bryan',
     title: 'Chief Executive Officer',
+    fullBio:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
   },
   {
     name: 'Neal Froneman',
     title: 'Chairman',
+    fullBio:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero sed cursus ante dapibus diam. Sed nisi nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum praesent mauris fusce nec tellus sed augue semper porta.',
   },
   {
     name: 'Clayton Scott',
-    title: null,
+    title: 'Director',
+    fullBio:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas sed diam eget risus varius blandit sit amet non magna. Cras mattis consectetur purus sit amet fermentum. Nullam quis risus eget urna mollis ornare vel eu leo.',
   },
   {
     name: 'Tenggar Tobing',
     title: 'Chief Financial Officer',
+    fullBio:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean lacinia bibendum nulla sed consectetur. Etiam porta sem malesuada magna mollis euismod. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.',
   },
 ];
 ---
 
-<Section id="company-leadership" fullHeight={true} class="bg-navy-mid">
-  <div class="section-topography-rivers pointer-events-none absolute inset-0" aria-hidden="true"></div>
-
-  <div class="relative z-10 flex min-h-svh w-full items-center px-6 py-24 md:px-[60px] md:py-32">
-    <div class="mx-auto max-w-6xl">
+<Section id="company-leadership" class="bg-section-primary">
+  <div class="relative z-10 flex w-full flex-1 flex-col justify-center px-6 py-24 md:px-[60px] md:py-32">
+    <div class="mx-auto w-full max-w-6xl">
       <p class="section-label mb-4">Leadership</p>
-      <h2 class="headline-display mb-16 max-w-4xl text-3xl text-white md:mb-20 md:text-5xl">
+      <h2 class="headline-display mb-16 max-w-4xl text-white md:mb-20">
         Experienced Builders of Global Infrastructure Businesses
       </h2>
 
-      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <div class="leadership-reveal grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {
           team.map((member) => (
-            <article>
+            <article
+              class="leadership-reveal-item leadership-reveal-item--from-left"
+              data-leadership-item
+            >
               <div
                 class="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-white/15 bg-navy"
                 aria-hidden="true"
               >
                 <div class="h-24 w-24 rounded-full bg-white/5"></div>
               </div>
-              <h3 class="headline-display text-base text-white md:text-lg">{member.name}</h3>
+              <h3 class="leadership-member-name headline-display text-white">{member.name}</h3>
               {
                 member.title && (
                   <p class="mt-2 text-xs tracking-wide text-accent md:text-sm">{member.title}</p>
                 )
               }
+              <div class="leadership-bio mt-3">
+                <button
+                  type="button"
+                  class="leadership-bio-toggle"
+                  aria-expanded="false"
+                  data-leadership-bio-toggle
+                >
+                  <span class="leadership-bio-toggle-label">Full Bio</span>
+                  <span class="leadership-bio-toggle-icon" data-leadership-bio-icon aria-hidden="true"
+                    >+</span
+                  >
+                </button>
+                <div class="leadership-bio-content" data-leadership-bio-content>
+                  <div class="leadership-bio-content-inner">
+                    <p class="text-xs leading-relaxed text-white/65 md:text-sm">{member.fullBio}</p>
+                  </div>
+                </div>
+              </div>
             </article>
           ))
         }
@@ -54,3 +81,72 @@ const team = [
     </div>
   </div>
 </Section>
+
+<script>
+  function initLeadershipReveal() {
+    const container = document.querySelector('.leadership-reveal');
+    if (!container || container.dataset.leadershipReady === 'true') return;
+
+    const items = container.querySelectorAll('[data-leadership-item]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const reveal = () => {
+      container.dataset.leadershipReady = 'true';
+
+      if (prefersReducedMotion) {
+        items.forEach((item) => item.classList.add('is-visible'));
+        return;
+      }
+
+      items.forEach((item, index) => {
+        window.setTimeout(() => {
+          item.classList.add('is-visible');
+        }, index * 200);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          reveal();
+          observer.disconnect();
+        });
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(container);
+  }
+
+  initLeadershipReveal();
+  document.addEventListener('astro:page-load', initLeadershipReveal);
+
+  function initLeadershipBios() {
+    const toggles = document.querySelectorAll('#company-leadership [data-leadership-bio-toggle]');
+
+    toggles.forEach((button) => {
+      if (button.dataset.leadershipBioReady === 'true') return;
+      button.dataset.leadershipBioReady = 'true';
+
+      const bio = button.closest('.leadership-bio');
+      const content = bio?.querySelector('[data-leadership-bio-content]');
+      const icon = button.querySelector('[data-leadership-bio-icon]');
+      if (!content) return;
+
+      button.addEventListener('click', () => {
+        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+        const nextExpanded = !isExpanded;
+
+        button.setAttribute('aria-expanded', String(nextExpanded));
+        button.classList.toggle('is-expanded', nextExpanded);
+        content.classList.toggle('is-open', nextExpanded);
+        if (icon) icon.textContent = nextExpanded ? '−' : '+';
+      });
+    });
+  }
+
+  initLeadershipBios();
+  document.addEventListener('astro:page-load', initLeadershipBios);
+</script>

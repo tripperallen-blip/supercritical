@@ -1,43 +1,40 @@
 ---
 import Section from '../../components/Section.astro';
+import SectionSplit from '../../components/SectionSplit.astro';
 
 const steps = ['Manufacture', 'Deploy', 'Recover', 'Process', 'Redeploy'];
 ---
 
-<Section id="platform-cycle" fullHeight={false} class="bg-navy">
-  <div class="section-topography-mountain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+<Section id="platform-cycle" fullHeight={false} class="bg-section-primary">
+  <SectionSplit imageSide="left">
+    <p class="section-label mb-4">Production Cycle</p>
+    <h2 class="headline-display mb-16 max-w-3xl text-white md:mb-20">
+      From Seawater to Nuclear Fuel
+    </h2>
 
-  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
-    <div class="mx-auto max-w-6xl">
-      <p class="section-label mb-4">Production Cycle</p>
-      <h2 class="headline-display mb-16 max-w-3xl text-3xl text-white md:mb-20 md:text-5xl">
-        From Seawater to Nuclear Fuel
-      </h2>
-
-      <div class="cycle-flow mb-12 flex flex-wrap items-center justify-center gap-x-4 gap-y-6 md:gap-x-6">
-        {
-          steps.map((step, index) => (
-            <>
-              <span class="cycle-step headline-display text-lg tracking-wide text-white uppercase md:text-2xl lg:text-3xl" data-cycle-step>
-                {step}
+    <div class="cycle-flow mb-12 flex flex-wrap items-center gap-x-4 gap-y-6 md:gap-x-6">
+      {
+        steps.map((step, index) => (
+          <>
+            <span class="cycle-step platform-cycle-step headline-display tracking-wide text-white uppercase" data-cycle-step>
+              {step}
+            </span>
+            {index < steps.length - 1 && (
+              <span class="cycle-arrow platform-cycle-arrow" data-cycle-arrow aria-hidden="true">
+                →
               </span>
-              {index < steps.length - 1 && (
-                <span class="cycle-arrow text-xl md:text-2xl" data-cycle-arrow aria-hidden="true">
-                  →
-                </span>
-              )}
-            </>
-          ))
-        }
-      </div>
-
-      <p class="mx-auto max-w-2xl text-center text-sm leading-relaxed text-white md:text-base">
-        Unlike one-time extraction operations, SuperCritical's platform is designed around repeatable
-        production cycles. Reusable production systems enable continuous operation and long-term
-        infrastructure utilization.
-      </p>
+            )}
+          </>
+        ))
+      }
     </div>
-  </div>
+
+    <p class="max-w-2xl text-sm leading-[1.1] text-white md:text-base">
+      Unlike one-time extraction operations, SuperCritical's platform is designed around repeatable
+      production cycles. Reusable production systems enable continuous operation and long-term
+      infrastructure utilization.
+    </p>
+  </SectionSplit>
 </Section>
 
 <script>

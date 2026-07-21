@@ -1,66 +1,23 @@
 ---
 import Section from '../../components/Section.astro';
-
-const imageSrc =
-  '/Global-D_Repurposed_Oil_and_Gas_Gravity-Based_Structures_GBS__8d29d7ae-f005-47de-af5e-8412fb6e3a5f_1.png';
-
-const bottomLines = [
-  { left: '19%', height: '32px' },
-  { left: '34%', height: '48px' },
-  { left: '58%', height: '28px' },
-  { left: '71%', height: '40px' },
-  { left: '86%', height: '36px' },
-];
+import SectionSplit from '../../components/SectionSplit.astro';
 ---
 
-<Section id="company-technology" fullHeight={false} class="!overflow-visible bg-navy">
-  <div class="relative z-10 w-full overflow-visible px-6 py-24 md:px-[60px] md:py-32">
-    <div class="mx-auto grid max-w-6xl items-center gap-16 overflow-visible md:grid-cols-2 md:gap-20">
-      <div>
-        <p class="section-label mb-4">Technology Origins</p>
-        <h2 class="headline-display mb-6 text-3xl text-white md:text-4xl lg:text-5xl">
-          From National Laboratory Research to Industrial Infrastructure
-        </h2>
-        <div class="max-w-lg space-y-4 text-sm leading-relaxed text-white/80 md:space-y-5 md:text-base">
-          <p>
-            The technologies underlying SuperCritical's platform originated through decades of research
-            conducted by national laboratories, universities, and government-supported programs.
-          </p>
-          <p>
-            SuperCritical's focus is engineering those innovations into industrial-scale fuel production
-            infrastructure.
-          </p>
-        </div>
-      </div>
-
-      <div class="photo-treatment photo-treatment--bottom">
-        <div class="relative aspect-[4/3] overflow-visible rounded-sm border border-white/10 bg-navy-mid">
-          <div class="absolute inset-0 overflow-hidden rounded-sm">
-            <img
-              src={imageSrc}
-              alt="Repurposed oil and gas gravity-based structures"
-              class="h-full w-full object-cover"
-              loading="lazy"
-            />
-            <div
-              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/40 via-transparent to-transparent"
-              aria-hidden="true"
-            >
-            </div>
-          </div>
-
-          {
-            bottomLines.map((line) => (
-              <div
-                class="photo-treatment__line photo-treatment__line--bottom"
-                style={`left: ${line.left}; height: ${line.height};`}
-                aria-hidden="true"
-              >
-              </div>
-            ))
-          }
-        </div>
-      </div>
+<Section id="company-technology" fullHeight={false} class="bg-section-secondary">
+  <SectionSplit imageSide="right">
+    <p class="section-label mb-4">Technology Origins</p>
+    <h2 class="headline-display mb-6 text-white">
+      From National Laboratory Research to Industrial Infrastructure
+    </h2>
+    <div class="max-w-lg space-y-4 text-sm leading-[1.1] text-white/80 md:space-y-5 md:text-base">
+      <p>
+        The technologies underlying SuperCritical's platform originated through decades of research
+        conducted by national laboratories, universities, and government-supported programs.
+      </p>
+      <p>
+        SuperCritical's focus is engineering those innovations into industrial-scale fuel production
+        infrastructure.
+      </p>
     </div>
-  </div>
+  </SectionSplit>
 </Section>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  src?: string;
+  alt?: string;
+  class?: string;
+}
+
+const { src, alt = '', class: className = '' } = Astro.props;
+---
+
+<div class:list={['section-media', className]}>
+  {
+    src ? (
+      <img class="section-media__image" src={src} alt={alt} loading="lazy" decoding="async" />
+    ) : (
+      <div class="section-media-placeholder" />
+    )
+  }
+</div>

@@ -1,40 +1,27 @@
 ---
 import Section from '../../components/Section.astro';
-
-const backgroundImage =
-  '/Global-D_Cinematic_shot_of_a_massive_dedicated_floating_test__9eadcf94-1595-42d3-9a3e-eca1f354bad1_2.png';
+import SectionSplit from '../../components/SectionSplit.astro';
 ---
 
-<Section id="technology-origins" fullHeight={false} class="bg-navy">
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div
-      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
-      style={`background-image: url('${backgroundImage}')`}
-    >
-    </div>
-    <div class="section-ghost-overlay-heavy absolute inset-0"></div>
-  </div>
+<Section id="technology-origins" fullHeight={false} class="bg-section-primary">
+  <SectionSplit imageSide="right" class="section-split--technology-origins">
+    <p class="section-label mb-4">Technology Origins</p>
+    <h2 class="headline-display mb-8 text-white md:mb-12">
+      Built on U.S. National Laboratory Innovation
+    </h2>
 
-  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
-    <div class="mx-auto max-w-5xl">
-      <p class="section-label mb-4">Technology Origins</p>
-      <h2 class="headline-display mb-8 text-3xl text-white md:mb-12 md:text-5xl">
-        Built on U.S. National Laboratory Innovation
-      </h2>
-
-      <div class="space-y-12 md:space-y-16 lg:space-y-20">
-        <p class="max-w-4xl text-base leading-relaxed text-white/80 md:text-lg lg:text-xl">
-          SuperCritical's platform is built upon technologies developed through years of U.S.
-          Department of Energy-led research.
-        </p>
-        <p class="headline-display max-w-4xl text-2xl text-white md:text-3xl lg:text-4xl">
-          The Company's mission is not to invent new science.
-        </p>
-        <p class="headline-display max-w-4xl text-2xl text-subline md:text-3xl lg:text-4xl">
-          It is to transform proven scientific foundations into industrial-scale fuel production
-          infrastructure.
-        </p>
-      </div>
+    <div class="space-y-12 md:space-y-16 lg:space-y-20">
+      <p class="max-w-4xl text-base leading-[1.1] text-white/80 md:text-lg">
+        SuperCritical's platform is built upon technologies developed through years of U.S.
+        Department of Energy-led research.
+      </p>
+      <p class="technology-origins-statement headline-display max-w-4xl text-white">
+        The Company's mission is not to invent new science.
+      </p>
+      <p class="technology-origins-statement headline-display max-w-4xl text-subline">
+        It is to transform proven scientific foundations into industrial-scale fuel production
+        infrastructure.
+      </p>
     </div>
-  </div>
+  </SectionSplit>
 </Section>

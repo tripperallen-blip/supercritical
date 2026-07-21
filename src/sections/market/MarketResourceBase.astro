@@ -1,36 +1,35 @@
 ---
 import Section from '../../components/Section.astro';
+import SectionSplit from '../../components/SectionSplit.astro';
 import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 ---
 
-<Section id="market-resource-base" fullHeight={false} class="bg-navy">
+<Section id="market-resource-base" fullHeight={false} class="bg-section-secondary">
   <CoordinatesBackground side="left" vertical="bottom" />
 
-  <div class="relative z-10 w-full px-6 py-32 md:px-[60px] md:py-40 lg:py-48">
-    <div class="mx-auto max-w-5xl text-center">
-      <p class="section-label mb-16 md:mb-20">The Resource Base</p>
-      <h2 class="headline-display mb-16 text-3xl text-white md:mb-20 md:text-5xl">
-        The Largest Uranium Resource on Earth
-      </h2>
+  <SectionSplit imageSide="left">
+    <p class="section-label mb-16 md:mb-20">The Resource Base</p>
+    <h2 class="headline-display mb-16 text-white md:mb-20">
+      The Largest Uranium Resource on Earth
+    </h2>
 
-      <div class="mb-12 md:mb-16">
-        <p class="mb-3 text-lg text-accent md:mb-4 md:text-xl">
-          The world's oceans contain approximately
-        </p>
-        <p class="display-stat-value">
-          <span class="stat-counter" data-stat-counter data-target="4.5">0</span> billion metric tons
-        </p>
-        <p class="mt-4 text-lg text-accent md:text-xl">
-          of dissolved uranium
-        </p>
-      </div>
-
-      <p class="mx-auto max-w-3xl text-sm leading-relaxed text-white/85 md:text-base lg:text-lg">
-        This resource is continuously replenished through natural geological processes and represents
-        the largest known uranium resource on Earth.
+    <div class="mb-12 md:mb-16">
+      <p class="market-resource-base-stat-line mb-3 text-lg text-accent md:mb-4 md:text-xl">
+        The world's oceans contain approximately
+      </p>
+      <p class="display-stat-value">
+        <span class="stat-counter" data-stat-counter data-target="4.5">0</span> billion metric tons
+      </p>
+      <p class="market-resource-base-stat-line mt-4 text-lg text-accent md:text-xl">
+        of dissolved uranium
       </p>
     </div>
-  </div>
+
+    <p class="max-w-3xl text-sm leading-[1.1] text-white/85 md:text-base lg:text-lg">
+      This resource is continuously replenished through natural geological processes and represents
+      the largest known uranium resource on Earth.
+    </p>
+  </SectionSplit>
 </Section>
 
 <script>

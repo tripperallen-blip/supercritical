@@ -1,5 +1,6 @@
 ---
 import Section from '../../components/Section.astro';
+import SectionSplit from '../../components/SectionSplit.astro';
 import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 
 const lines = [
@@ -14,16 +15,16 @@ const lines = [
 ];
 ---
 
-<Section id="company-positioning" fullHeight={false} class="company-positioning-bg">
-  <CoordinatesBackground side="right" vertical="top" />
+<Section id="company-positioning" fullHeight={false} class="bg-section-darkest">
+  <CoordinatesBackground side="left" vertical="top" />
 
-  <div class="relative z-10 w-full px-6 py-32 md:px-[60px] md:py-40 lg:py-56">
-    <div class="mx-auto max-w-5xl space-y-8 text-center md:space-y-10" data-positioning-reveal>
+  <SectionSplit imageSide="right">
+    <div class="space-y-8 md:space-y-10" data-positioning-reveal>
       {
         lines.map((line) => (
           <p
             class:list={[
-              'headline-display text-3xl md:text-4xl lg:text-5xl xl:text-6xl',
+              'headline-display',
               line.className,
             ]}
           >
@@ -41,7 +42,7 @@ const lines = [
         ))
       }
     </div>
-  </div>
+  </SectionSplit>
 </Section>
 
 <script>

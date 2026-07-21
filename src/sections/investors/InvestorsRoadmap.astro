@@ -1,8 +1,6 @@
 ---
 import Section from '../../components/Section.astro';
-
-const backgroundImage =
-  '/Global-D_Waterline_Action_Close-Up_Eye-level_telephoto_shot_o_b88669cd-e501-47d9-ada3-da77b66b3f49_2.png';
+import SectionSplit from '../../components/SectionSplit.astro';
 
 const roadmap = [
   {
@@ -26,43 +24,32 @@ const roadmap = [
 ];
 ---
 
-<Section id="investors-roadmap" fullHeight={false} class="bg-navy">
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div
-      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
-      style={`background-image: url('${backgroundImage}')`}
-    >
-    </div>
-    <div class="absolute inset-0 bg-navy/90"></div>
-  </div>
+<Section id="investors-roadmap" fullHeight={false} class="bg-section-primary">
+  <SectionSplit imageSide="left">
+    <p class="section-label mb-4">Development Roadmap</p>
+    <h2 class="headline-display mb-16 text-white md:mb-20">
+      Systematic De-Risking
+    </h2>
 
-  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
-    <div class="mx-auto max-w-6xl">
-      <p class="section-label mb-4">Development Roadmap</p>
-      <h2 class="headline-display mb-16 text-3xl text-white md:mb-20 md:text-5xl">
-        Systematic De-Risking
-      </h2>
-
-      <div class="grid gap-16 md:grid-cols-2 md:gap-0">
-        {
-          roadmap.map((column, index) => (
-            <div
-              class:list={[
-                'md:px-10',
-                index === 0 && 'md:border-r md:border-white/15 md:pr-16',
-                index === 1 && 'md:pl-16',
-              ]}
-            >
-              <p class="roadmap-year mb-8 md:mb-10">{column.year}</p>
-              <ul class="space-y-4">
-                {column.items.map((item) => (
-                  <li class="text-sm leading-relaxed text-white/85 md:text-base">{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
+    <div class="grid gap-16 md:grid-cols-2 md:gap-0">
+      {
+        roadmap.map((column, index) => (
+          <div
+            class:list={[
+              'md:px-6',
+              index === 0 && 'md:border-r md:border-white/15 md:pr-10',
+              index === 1 && 'md:pl-10',
+            ]}
+          >
+            <p class="roadmap-year mb-8 md:mb-10">{column.year}</p>
+            <ul class="space-y-4">
+              {column.items.map((item) => (
+                <li class="text-sm leading-[1.1] text-white/85 md:text-base">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
     </div>
-  </div>
+  </SectionSplit>
 </Section>

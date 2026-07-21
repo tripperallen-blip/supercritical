@@ -1,9 +1,6 @@
 ---
 import Section from '../../components/Section.astro';
 
-const backgroundImage =
-  '/Global-D_Offshore_Pier_Wide_Operational_Shot_Industrial_drone_f3d7e86d-c1f7-45d0-b243-cda149b6ce41_0.png';
-
 const economicsItems = [
   'Manufacturing Efficiency',
   'Infrastructure Utilization',
@@ -12,25 +9,16 @@ const economicsItems = [
 ];
 ---
 
-<Section id="platform-economics" fullHeight={false} class="bg-abyss">
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div
-      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
-      style={`background-image: url('${backgroundImage}')`}
-    >
-    </div>
-    <div class="absolute inset-0 bg-navy/92"></div>
-  </div>
-
+<Section id="platform-economics" fullHeight={false} class="bg-section-secondary">
   <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
     <div class="mx-auto max-w-6xl">
       <p class="section-label mb-12 md:mb-16">Infrastructure Economics</p>
 
-      <div class="mb-16 grid gap-10 md:mb-20 md:grid-cols-2 md:gap-16">
-        <p class="text-xl leading-relaxed text-white/45 md:text-2xl lg:text-3xl">
+      <div class="mb-16 grid gap-10 md:mb-20 md:grid-cols-2 md:items-start md:gap-16">
+        <p class="platform-economics-mining headline-display leading-snug text-white">
           Mining economics are driven by geology.
         </p>
-        <p class="headline-display text-2xl leading-snug text-white md:text-3xl lg:text-4xl">
+        <p class="headline-display leading-snug text-subline md:text-right">
           Infrastructure economics are driven by engineering, operations, and scale.
         </p>
       </div>
@@ -43,7 +31,7 @@ const economicsItems = [
         {
           economicsItems.map((item) => (
             <div class="economics-reveal-item border-t border-white/15 pt-5" data-economics-item>
-              <p class="text-xs tracking-[0.2em] text-white/70 uppercase md:text-sm">
+              <p class="platform-economics-item text-xs tracking-[0.2em] text-white/70 uppercase md:text-sm">
                 {item}
               </p>
             </div>

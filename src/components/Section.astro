@@ -2,17 +2,15 @@
 interface Props {
   id: string;
   class?: string;
-  fullHeight?: boolean;
 }
 
-const { id, class: className = '', fullHeight = true } = Astro.props;
+const { id, class: className = '' } = Astro.props;
 ---
 
 <section
   id={id}
   class:list={[
-    'section-snap relative w-full overflow-hidden',
-    fullHeight && 'min-h-svh',
+    'section-snap relative flex min-h-svh w-full flex-col overflow-hidden',
     className,
   ]}
 >

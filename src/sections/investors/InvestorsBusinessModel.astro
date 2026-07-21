@@ -9,18 +9,16 @@ const revenueItems = [
 ];
 ---
 
-<Section id="investors-business-model" fullHeight={false} class="bg-navy-mid">
-  <div class="section-topography-mountain pointer-events-none absolute inset-0" aria-hidden="true"></div>
-
-  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32">
-    <div class="mx-auto max-w-6xl">
+<Section id="investors-business-model" class="bg-section-darkest">
+  <div class="relative z-10 flex w-full flex-1 flex-col justify-center px-6 py-24 md:px-[60px] md:py-32">
+    <div class="mx-auto w-full max-w-6xl">
       <p class="section-label mb-4">Business Model</p>
-      <h2 class="headline-display mb-16 text-3xl text-white md:mb-20 md:text-5xl">
+      <h2 class="headline-display mb-16 text-white md:mb-20">
         Infrastructure Ownership and Operation
       </h2>
 
-      <div class="grid gap-16 md:grid-cols-2 md:gap-20">
-        <div class="space-y-4 text-sm leading-relaxed text-white/80 md:space-y-5 md:text-base lg:text-lg">
+      <div class="grid gap-16 md:grid-cols-2 md:gap-12">
+        <div class="space-y-4 text-sm leading-[1.1] text-white/80 md:space-y-5 md:text-base lg:text-lg">
           <p>
             SuperCritical intends to develop, own, and operate nuclear fuel production infrastructure.
           </p>
@@ -30,16 +28,19 @@ const revenueItems = [
           </p>
         </div>
 
-        <div class="space-y-8">
-          {
-            revenueItems.map((item) => (
-              <div class="business-model-item border-t border-white/15 px-4 pt-5 pb-4">
-                <p class="text-xs tracking-[0.2em] text-white/75 uppercase md:text-sm">
-                  {item}
-                </p>
-              </div>
-            ))
-          }
+        <div>
+          <p class="business-model-list-label">Potential revenue opportunities include:</p>
+          <div class="space-y-8">
+            {
+              revenueItems.map((item) => (
+                <div class="business-model-item border-t border-white/15 px-4 pt-5 pb-4">
+                  <p class="text-xs tracking-[0.2em] text-white/75 uppercase md:text-sm">
+                    {item}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 ---
 import Section from '../../components/Section.astro';
+import SectionSplit from '../../components/SectionSplit.astro';
 import CoordinatesBackground from '../../components/CoordinatesBackground.astro';
 
 const beats = [
@@ -10,14 +11,14 @@ const beats = [
 ];
 ---
 
-<Section id="market-opportunity" fullHeight={false} class="bg-navy-mid">
-  <CoordinatesBackground side="right" vertical="top" />
+<Section id="market-opportunity" fullHeight={false} class="bg-section-secondary">
+  <CoordinatesBackground side="left" vertical="top" />
 
-  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
-    <div class="market-build mx-auto max-w-4xl">
+  <SectionSplit imageSide="left">
+    <div class="market-build">
       <p class="market-build-step section-label mb-4" data-market-build>Market Opportunity</p>
       <h2
-        class="market-build-step headline-display mb-12 text-3xl text-white md:mb-16 md:text-5xl"
+        class="market-build-step headline-display mb-12 text-white md:mb-16"
         data-market-build
       >
         A Structural Fuel Supply Opportunity
@@ -28,8 +29,8 @@ const beats = [
           beats.map((beat, index) => (
             <p
               class:list={[
-                'market-build-step text-sm leading-relaxed md:text-base lg:text-lg',
-                index < beats.length - 1 ? 'text-white/75' : 'headline-display text-[1.365625rem] text-accent md:text-[1.63875rem] lg:text-[2.0484375rem]',
+                'market-build-step text-sm leading-[1.1] md:text-base',
+                index < beats.length - 1 ? 'text-white/75' : 'headline-display text-lg text-accent md:text-xl',
               ]}
               data-market-build
             >
@@ -39,7 +40,7 @@ const beats = [
         }
       </div>
     </div>
-  </div>
+  </SectionSplit>
 </Section>
 
 <script>

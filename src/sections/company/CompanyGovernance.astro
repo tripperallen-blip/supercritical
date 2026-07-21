@@ -1,8 +1,6 @@
 ---
 import Section from '../../components/Section.astro';
-
-const backgroundImage =
-  '/Global-D_Offshore_Pier_Wide_Operational_Shot_Industrial_drone_f3d7e86d-c1f7-45d0-b243-cda149b6ce41_0.png';
+import SectionSplit from '../../components/SectionSplit.astro';
 
 const statements = [
   'SuperCritical maintains governance structures designed to support disciplined capital allocation, operational accountability, and long-term infrastructure development.',
@@ -10,32 +8,21 @@ const statements = [
 ];
 ---
 
-<Section id="company-governance" fullHeight={false} class="bg-navy-mid">
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div
-      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
-      style={`background-image: url('${backgroundImage}')`}
-    >
-    </div>
-    <div class="absolute inset-0 bg-navy/95"></div>
-  </div>
+<Section id="company-governance" fullHeight={false} class="bg-section-darkest">
+  <SectionSplit imageSide="left">
+    <p class="section-label mb-4">Governance</p>
+    <h2 class="headline-display mb-16 text-white md:mb-24">
+      Built for Long-Term Execution
+    </h2>
 
-  <div class="relative z-10 w-full px-6 py-24 md:px-[60px] md:py-32 lg:py-40">
-    <div class="mx-auto max-w-5xl">
-      <p class="section-label mb-4">Governance</p>
-      <h2 class="headline-display mb-16 text-3xl text-white md:mb-24 md:text-5xl">
-        Built for Long-Term Execution
-      </h2>
-
-      <div class="space-y-10 md:space-y-14 lg:space-y-16">
-        {
-          statements.map((statement) => (
-            <p class="max-w-4xl text-base leading-relaxed text-white/85 md:text-lg lg:text-xl">
-              {statement}
-            </p>
-          ))
-        }
-      </div>
+    <div class="space-y-10 md:space-y-14 lg:space-y-16">
+      {
+        statements.map((statement) => (
+          <p class="max-w-4xl text-base leading-[1.1] text-white/85 md:text-lg">
+            {statement}
+          </p>
+        ))
+      }
     </div>
-  </div>
+  </SectionSplit>
 </Section>

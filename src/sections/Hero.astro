@@ -1,30 +1,16 @@
 ---
 import Section from '../components/Section.astro';
-import { HERO_IMAGE } from '../constants/hero';
+import SectionSplit from '../components/SectionSplit.astro';
 ---
 
-<Section id="hero" fullHeight={false} class="hero-section flex min-h-screen items-center">
-  <!-- Background image + static overlay + light bloom -->
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div
-      class="hero-bg absolute inset-0 bg-cover bg-center bg-no-repeat"
-      style={`background-image: url('${HERO_IMAGE}')`}
-    >
-    </div>
-    <div class="hero-overlay absolute inset-0"></div>
-    <div class="hero-light-bloom"></div>
-  </div>
-
-  <!-- Hero content -->
-  <div class="relative z-10 w-full translate-y-[40px] px-6 md:px-10 lg:px-16">
-    <div class="max-w-[65vw] md:ml-[80px]">
-      <div class="hero-content-group">
-        <p class="hero-coord-label">44°22&prime;N 124°18&prime;W</p>
-        <div class="hero-callout">
+<Section id="hero" fullHeight={false} class="hero-section hero-bg-surface">
+  <SectionSplit imageSide="right" class="section-split--hero">
+    <div class="hero-content-group translate-y-[40px]">
+      <p class="hero-coord-label">44°22&prime;N 124°18&prime;W</p>
+      <div class="hero-callout">
         <div class="hero-headline-frame">
           <h1
-            class="text-4xl leading-[1.02] font-semibold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[5rem] xl:text-[5.625rem]"
-            style="font-family: 'Space Grotesk', sans-serif; font-weight: 600"
+            class="headline-display internal-hero-headline hero-home-headline tracking-tight text-white"
           >
             <span class="hero-fade-up block" style="animation-delay: 0.3s">
               Fuel Infrastructure for the{' '}
@@ -35,7 +21,7 @@ import { HERO_IMAGE } from '../constants/hero';
 
         <div class="hero-subline-frame">
           <p
-            class="hero-fade-up mt-6 text-sm leading-relaxed text-white sm:text-base md:text-lg"
+            class="hero-support-copy hero-fade-up leading-[1.1] text-white"
             style="animation-delay: 1.25s"
           >
             SuperCritical Materials is building a new category of nuclear fuel production
@@ -43,7 +29,7 @@ import { HERO_IMAGE } from '../constants/hero';
             on future nuclear expansion: fuel supply.
           </p>
           <p
-            class="hero-fade-up mt-4 text-sm leading-relaxed text-white sm:text-base md:text-lg"
+            class="hero-support-copy hero-fade-up mt-4 leading-[1.1] text-white"
             style="animation-delay: 1.45s"
           >
             Built on exclusive U.S. Department of Energy technology, SuperCritical's platform
@@ -55,19 +41,18 @@ import { HERO_IMAGE } from '../constants/hero';
         <div class="hero-fade-up mt-10 flex flex-wrap gap-4" style="animation-delay: 1.7s">
           <a
             href="/platform"
-            class="hero-cta inline-block rounded-none border border-white px-5 py-2 text-xs font-medium tracking-wide"
+            class="hero-cta inline-block rounded-none border border-white px-5 py-2 text-xs tracking-wide"
           >
             <span class="relative z-10">Platform</span>
           </a>
           <a
             href="/investors"
-            class="hero-cta inline-block rounded-none border border-white px-5 py-2 text-xs font-medium tracking-wide"
+            class="hero-cta inline-block rounded-none border border-white px-5 py-2 text-xs tracking-wide"
           >
             <span class="relative z-10">Investor Overview</span>
           </a>
         </div>
-        </div>
       </div>
     </div>
-  </div>
+  </SectionSplit>
 </Section>

@@ -1,63 +1,22 @@
 ---
 import Section from '../../components/Section.astro';
-
-const imageSrc =
-  '/Global-D_Submerged_Modules_Arrayed_Above_The_Seafloor_1_ROV_O_ccca949e-3fe4-4bea-b101-24aa1b31bf0b_0.png';
-
-const depthLines = [
-  { top: '23%', width: '36px' },
-  { top: '44%', width: '52px' },
-  { top: '84%', width: '44px' },
-];
+import SectionSplit from '../../components/SectionSplit.astro';
 ---
 
-<Section id="market-nuclear" fullHeight={false} class="!overflow-visible bg-navy-mid">
-  <div class="relative z-10 w-full overflow-visible px-6 py-24 md:px-[60px] md:py-32">
-    <div class="mx-auto grid max-w-6xl items-center gap-16 overflow-visible md:grid-cols-2 md:gap-20">
-      <div>
-        <p class="section-label mb-4">The Return of Nuclear</p>
-        <h2 class="headline-display mb-6 text-3xl text-white md:text-4xl lg:text-5xl">
-          Nuclear Is Returning to the Center of Energy Policy
-        </h2>
-        <div class="max-w-lg space-y-4 text-sm leading-relaxed text-white/80 md:space-y-5 md:text-base">
-          <p>
-            Countries around the world are extending reactor lifetimes, restarting facilities, and
-            planning new nuclear generation.
-          </p>
-          <p>
-            Reliable baseload electricity is increasingly viewed as strategically important.
-          </p>
-        </div>
-      </div>
-
-      <div class="photo-treatment pr-16">
-        <div class="relative aspect-[4/3] overflow-visible rounded-sm border border-white/10 bg-navy">
-          <div class="absolute inset-0 overflow-hidden rounded-sm">
-            <img
-              src={imageSrc}
-              alt="Submerged modules arrayed above the seafloor"
-              class="h-full w-full object-cover"
-              loading="lazy"
-            />
-            <div
-              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/40 via-transparent to-transparent"
-              aria-hidden="true"
-            >
-            </div>
-          </div>
-
-          {
-            depthLines.map((line) => (
-              <div
-                class="photo-treatment__line"
-                style={`top: ${line.top}; width: ${line.width};`}
-                aria-hidden="true"
-              >
-              </div>
-            ))
-          }
-        </div>
-      </div>
+<Section id="market-nuclear" fullHeight={false} class="bg-section-darkest">
+  <SectionSplit imageSide="left">
+    <p class="section-label mb-4">The Return of Nuclear</p>
+    <h2 class="headline-display mb-6 max-w-xl text-white">
+      Nuclear Is Returning to the Center of Energy Policy
+    </h2>
+    <div class="max-w-lg space-y-4 text-sm leading-[1.1] text-white/80 md:space-y-5 md:text-base">
+      <p>
+        Countries around the world are extending reactor lifetimes, restarting facilities, and
+        planning new nuclear generation.
+      </p>
+      <p>
+        Reliable baseload electricity is increasingly viewed as strategically important.
+      </p>
     </div>
-  </div>
+  </SectionSplit>
 </Section>
